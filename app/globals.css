@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root { --font-cairo: 'Cairo', sans-serif; }
+
+* { box-sizing: border-box; }
+
+body { font-family: var(--font-cairo), sans-serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #02040f; }
+::-webkit-scrollbar-thumb { background: #164e63; border-radius: 3px; }
+
+/* Glass card */
+.glass {
+  background: rgba(6, 182, 212, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+}
+.glass-hover:hover {
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Glow */
+.glow-cyan { box-shadow: 0 0 30px rgba(6, 182, 212, 0.15), 0 0 60px rgba(6, 182, 212, 0.05); }
+
+/* Input */
+.tool-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: white;
+  width: 100%;
+  font-family: var(--font-cairo);
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+.tool-input:focus { outline: none; border-color: rgba(6, 182, 212, 0.6); }
+.tool-input::placeholder { color: rgba(255,255,255,0.25); }
+
+/* Result box */
+.result-box {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(59, 130, 246, 0.06));
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: 16px;
+  padding: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Btn primary */
+.btn-primary {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: white;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: var(--font-cairo);
+  font-size: 15px;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+/* Btn secondary */
+.btn-secondary {
+  background: rgba(6, 182, 212, 0.1);
+  color: #06b6d4;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px 20px;
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-cairo);
+  font-size: 14px;
+}
+.btn-secondary:hover { background: rgba(6, 182, 212, 0.18); }
+
+/* Select */
+.tool-select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: white;
+  width: 100%;
+  font-family: var(--font-cairo);
+  font-size: 15px;
+  cursor: pointer;
+}
+.tool-select option { background: #0a0f1e; color: white; }
+
+/* Textarea */
+.tool-textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: white;
+  width: 100%;
+  font-family: var(--font-cairo);
+  font-size: 15px;
+  resize: vertical;
+  min-height: 140px;
+  transition: border-color 0.2s;
+}
+.tool-textarea:focus { outline: none; border-color: rgba(6, 182, 212, 0.6); }
+.tool-textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+/* Label */
+.tool-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 6px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(6, 182, 212, 0.2);
+  border-radius: 2px;
+  outline: none;
+  width: 100%;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #06b6d4;
+  cursor: pointer;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+  accent-color: #06b6d4;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
 }

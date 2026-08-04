@@ -1,0 +1,41 @@
+{
+  "site": {
+    "name": "Adawat",
+    "tagline": "30+ free tools at your fingertips",
+    "description": "Free tools website — calculators, converters, and generators for your daily tasks"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Categories",
+    "about": "About",
+    "search": "Search tools..."
+  },
+  "home": {
+    "hero": "Free Tools",
+    "heroSub": "For All Your Daily Tasks",
+    "allTools": "All Tools",
+    "popular": "Most Popular",
+    "new": "New"
+  },
+  "categories": {
+    "finance": "Finance & Business",
+    "health": "Health & Fitness",
+    "general": "General Tools",
+    "conversion": "Unit Conversion",
+    "text": "Text Tools",
+    "design": "Design",
+    "math": "Math",
+    "islamic": "Islamic Tools"
+  },
+  "tool": {
+    "try": "Try This Tool",
+    "calculate": "Calculate",
+    "convert": "Convert",
+    "generate": "Generate",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "reset": "Reset",
+    "result": "Result",
+    "related": "Related Tools"
+  }
+}
