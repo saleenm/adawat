@@ -25,7 +25,7 @@ export default function ToolCard({ tool, locale }: { tool: Tool; locale: string 
       style={{
         background: 'rgba(255,255,255,0.025)',
         border: '1px solid rgba(255,255,255,0.06)',
-        minHeight: 180,
+        minHeight: 200,
       }}
     >
       {/* Hover gradient border effect */}
@@ -44,9 +44,9 @@ export default function ToolCard({ tool, locale }: { tool: Tool; locale: string 
         }}
       />
 
-      <div className="relative p-5 flex flex-col h-full">
+      <div className="relative p-6 flex flex-col h-full">
         {/* Badges */}
-        <div className="absolute top-3 end-3 flex gap-1.5">
+        <div className="absolute top-4 end-4 flex gap-1.5">
           {tool.popular && (
             <span
               className="text-[10px] px-2 py-0.5 rounded-full font-bold"
@@ -67,28 +67,32 @@ export default function ToolCard({ tool, locale }: { tool: Tool; locale: string 
 
         {/* Icon */}
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4 transition-transform duration-300 group-hover:scale-110"
-          style={{ background: `linear-gradient(135deg, ${colors.from}22, ${colors.to}18)`, border: `1px solid ${colors.from}30` }}
+          className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-5 transition-transform duration-300 group-hover:scale-110"
+          style={{
+            background: `linear-gradient(135deg, ${colors.from}28, ${colors.to}1a)`,
+            border: `1px solid ${colors.from}35`,
+            boxShadow: `0 4px 20px ${colors.from}18`,
+          }}
         >
           {tool.icon}
         </div>
 
         {/* Name */}
         <h3
-          className="font-black text-sm mb-1.5 leading-snug transition-colors duration-200"
-          style={{ color: '#e2e8f0' }}
+          className="font-black text-base mb-2 leading-snug"
+          style={{ color: '#f1f5f9' }}
         >
           {name}
         </h3>
 
         {/* Description */}
-        <p className="text-xs leading-relaxed line-clamp-2 flex-1" style={{ color: 'rgba(148,163,184,0.75)' }}>
+        <p className="text-sm leading-relaxed line-clamp-2 flex-1" style={{ color: 'rgba(148,163,184,0.7)' }}>
           {description}
         </p>
 
         {/* CTA */}
         <div
-          className="flex items-center gap-1.5 mt-3 text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0"
+          className="flex items-center gap-1.5 mt-4 text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0"
           style={{ color: colors.from }}
         >
           <span>{isRTL ? 'جرّب الآن' : 'Try now'}</span>
