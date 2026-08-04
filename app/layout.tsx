@@ -10,7 +10,7 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://adawat.vercel.app'),
-  title: { default: 'أدوات — أكثر من 30 أداة مجانية', template: '%s | أدوات' },
+  title: { default: 'أدوات — أكثر من 40 أداة مجانية', template: '%s | أدوات' },
   description: 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية',
   robots: { index: true, follow: true },
   openGraph: {

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const isRTL = locale === 'ar'
   return {
-    title: isRTL ? 'أدوات — أكثر من 30 أداة مجانية' : 'Adawat — 30+ Free Tools',
+    title: isRTL ? 'أدوات — أكثر من 40 أداة مجانية' : 'Adawat — 40+ Free Tools',
     description: isRTL
       ? 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية'
       : 'Free tools website — calculators, converters, generators for daily tasks',
@@ -89,8 +89,8 @@ export default async function HomePage({ params }: Props) {
           </h1>
           <p className="text-gray-400 text-lg mb-8 max-w-xl mx-auto">
             {isRTL
-              ? 'أكثر من 30 أداة مجانية لمهامك اليومية — حاسبات، محولات، ومولدات'
-              : 'Over 30 free tools for your daily tasks — calculators, converters, generators'}
+              ? 'أكثر من 40 أداة مجانية لمهامك اليومية — حاسبات، محولات، ومولدات'
+              : 'Over 40 free tools for your daily tasks — calculators, converters, generators'}
           </p>
 
           {/* Stats */}
