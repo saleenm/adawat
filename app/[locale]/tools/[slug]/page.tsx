@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getToolBySlug, getRelatedTools, TOOLS } from '@/lib/tools'
 import ToolCard from '@/components/ToolCard'
+import ShareButton from '@/components/ShareButton'
 
 // Tool UIs — all client components
 import ZakatTool from './tools/ZakatTool'
@@ -156,9 +157,10 @@ export default async function ToolPage({ params }: Props) {
 
       {/* Tool header */}
       <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
+        <div className="flex items-center gap-3 mb-2 flex-wrap">
           <span className="text-4xl">{tool.icon}</span>
-          <h1 className="text-2xl font-black text-white">{name}</h1>
+          <h1 className="text-2xl font-black text-white flex-1">{name}</h1>
+          <ShareButton title={name} locale={locale} />
           {tool.popular && (
             <span
               className="text-[11px] px-2 py-0.5 rounded-full font-bold"
