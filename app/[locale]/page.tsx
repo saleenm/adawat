@@ -1,4 +1,5 @@
 import ToolCard from '@/components/ToolCard'
+import SearchBar from '@/components/SearchBar'
 import { TOOLS, CATEGORIES, getPopularTools, getToolsByCategory } from '@/lib/tools'
 
 interface Props {
@@ -167,18 +168,17 @@ export default async function HomePage({ params }: Props) {
             ))}
           </div>
 
+          {/* Search bar */}
+          <div className="animate-fade-up-3 w-full max-w-xl mx-auto mb-6">
+            <SearchBar locale={locale} />
+          </div>
+
           {/* CTA buttons */}
           <div className="animate-fade-up-3 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#popular"
-              className="btn-primary text-base px-8 py-3.5"
-            >
+            <a href="#popular" className="btn-primary text-base px-8 py-3.5">
               {isRTL ? '🚀 ابدأ الآن' : '🚀 Get Started'}
             </a>
-            <a
-              href={`/${locale}/categories`}
-              className="btn-secondary text-base px-8 py-3.5"
-            >
+            <a href={`/${locale}/categories`} className="btn-secondary text-base px-8 py-3.5">
               {isRTL ? 'تصفح التصنيفات' : 'Browse Categories'}
             </a>
           </div>
