@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: { default: 'أدوات — أكثر من 40 أداة مجانية', template: '%s | أدوات' },
   description: 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية',
   robots: { index: true, follow: true },
+  verification: { google: 'sDzwcgIdvyo9Ro2QYcV3kh9TPr3Uh3zGiVftTAxKQmY' },
   manifest: '/manifest.json',
   openGraph: {
     siteName: 'أدوات',
