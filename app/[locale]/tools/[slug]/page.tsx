@@ -46,6 +46,16 @@ import DueDateTool from './tools/DueDateTool'
 import DeduplicateTool from './tools/DeduplicateTool'
 import NumToWordsTool from './tools/NumToWordsTool'
 import WhatsappTool from './tools/WhatsappTool'
+import GratuityTool from './tools/GratuityTool'
+import SavingsGoalTool from './tools/SavingsGoalTool'
+import IdealWeightTool from './tools/IdealWeightTool'
+import SleepCalculatorTool from './tools/SleepCalculatorTool'
+import HeartRateZonesTool from './tools/HeartRateZonesTool'
+import GPACalculatorTool from './tools/GPACalculatorTool'
+import ReadingTimeTool from './tools/ReadingTimeTool'
+import TaxBracketTool from './tools/TaxBracketTool'
+import CurrencyProfitTool from './tools/CurrencyProfitTool'
+import AspectRatioTool from './tools/AspectRatioTool'
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
@@ -111,6 +121,16 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType<{ locale: string }>> =
   deduplicate: DeduplicateTool,
   'num-to-words': NumToWordsTool,
   whatsapp: WhatsappTool,
+  gratuity: GratuityTool,
+  'savings-goal': SavingsGoalTool,
+  'ideal-weight': IdealWeightTool,
+  'sleep-calculator': SleepCalculatorTool,
+  'heart-rate-zones': HeartRateZonesTool,
+  'gpa-calculator': GPACalculatorTool,
+  'reading-time': ReadingTimeTool,
+  'tax-bracket': TaxBracketTool,
+  'currency-profit': CurrencyProfitTool,
+  'aspect-ratio': AspectRatioTool,
 }
 
 export default async function ToolPage({ params }: Props) {
