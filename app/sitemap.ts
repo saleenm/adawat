@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { TOOLS } from '@/lib/tools'
 
-const BASE = 'https://adawat.vercel.app'
+const BASE = 'https://adawat-six.vercel.app'
 const LOCALES = ['ar', 'en']
 
 export default function sitemap(): MetadataRoute.Sitemap {
