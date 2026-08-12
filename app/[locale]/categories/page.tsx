@@ -1,5 +1,8 @@
 import Link from 'next/link'
+import { Metadata } from 'next'
 import { CATEGORIES, getToolsByCategory } from '@/lib/tools'
+
+const BASE = 'https://adawat-six.vercel.app'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -56,10 +59,31 @@ const catData: Record<string, { ar: string; en: string; icon: string; desc: { ar
   },
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
+  const isAr = locale === 'ar'
+  const title = isAr ? 'جميع التصنيفات — أدوات' : 'All Categories — Adawat'
+  const description = isAr
+    ? 'تصفح أكثر من 54 أداة مجانية مرتبة حسب الفئة — مالية، صحة، إسلامية، تحويل، نصوص، وأكثر'
+    : 'Browse 54+ free tools organized by category — finance, health, Islamic, conversion, text and more'
+  const canonical = `${BASE}/${locale}/categories`
   return {
-    title: locale === 'ar' ? 'التصنيفات' : 'Categories',
+    title,
+    description,
+    alternates: {
+      canonical,
+      languages: {
+        ar: `${BASE}/ar/categories`,
+        en: `${BASE}/en/categories`,
+        'x-default': `${BASE}/ar/categories`,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'website',
+    },
   }
 }
 

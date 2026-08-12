@@ -1,8 +1,11 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { Metadata } from 'next'
 import { getToolBySlug, getRelatedTools, TOOLS } from '@/lib/tools'
 import ToolCard from '@/components/ToolCard'
 import ShareButton from '@/components/ShareButton'
+
+const BASE = 'https://adawat-six.vercel.app'
 
 // Tool UIs — all client components
 import ZakatTool from './tools/ZakatTool'
@@ -68,14 +71,38 @@ export async function generateStaticParams() {
   )
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const tool = getToolBySlug(slug)
   if (!tool) return { title: 'Not Found' }
-  const isRTL = locale === 'ar'
+  const isAr = locale === 'ar'
+  const title = isAr ? tool.name.ar : tool.name.en
+  const description = isAr ? tool.description.ar : tool.description.en
+  const canonical = `${BASE}/${locale}/tools/${slug}`
   return {
-    title: isRTL ? tool.name.ar : tool.name.en,
-    description: isRTL ? tool.description.ar : tool.description.en,
+    title,
+    description,
+    keywords: tool.keywords,
+    alternates: {
+      canonical,
+      languages: {
+        ar: `${BASE}/ar/tools/${slug}`,
+        en: `${BASE}/en/tools/${slug}`,
+        'x-default': `${BASE}/ar/tools/${slug}`,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'website',
+      images: [{ url: '/og.png', width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
   }
 }
 
@@ -145,22 +172,70 @@ export default async function ToolPage({ params }: Props) {
 
   const ToolComponent = TOOL_COMPONENTS[slug]
 
-  const jsonLd = {
+  const toolUrl = `${BASE}/${locale}/tools/${slug}`
+
+  const appLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name,
     description,
-    url: `https://adawat.vercel.app/${locale}/tools/${slug}`,
+    url: toolUrl,
     applicationCategory: 'UtilitiesApplication',
+    inLanguage: isRTL ? 'ar' : 'en',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    operatingSystem: 'Web Browser',
+  }
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isRTL ? 'الرئيسية' : 'Home', item: `${BASE}/${locale}` },
+      { '@type': 'ListItem', position: 2, name: isRTL ? 'التصنيفات' : 'Categories', item: `${BASE}/${locale}/categories` },
+      { '@type': 'ListItem', position: 3, name, item: toolUrl },
+    ],
+  }
+
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: isRTL ? `ما هي ${name}؟` : `What is the ${name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: description,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: isRTL ? `هل ${name} مجانية؟` : `Is the ${name} free to use?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: isRTL
+            ? `نعم، ${name} مجانية بالكامل ولا تحتاج إلى تسجيل أو إنشاء حساب.`
+            : `Yes, the ${name} is completely free to use with no registration or account required.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: isRTL ? `كيف أستخدم ${name}؟` : `How do I use the ${name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: isRTL
+            ? `أدخل البيانات المطلوبة في الحقول المخصصة وستحصل على النتيجة فوراً دون الحاجة إلى أي تحميل أو تثبيت.`
+            : `Enter the required data in the designated fields and get instant results — no download or installation needed.`,
+        },
+      },
+    ],
   }
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8">

@@ -1,3 +1,4 @@
+import { Metadata } from 'next'
 import ToolCard from '@/components/ToolCard'
 import SearchBar from '@/components/SearchBar'
 import { TOOLS, CATEGORIES, getPopularTools, getToolsByCategory } from '@/lib/tools'
@@ -5,6 +6,8 @@ import { TOOLS, CATEGORIES, getPopularTools, getToolsByCategory } from '@/lib/to
 interface Props {
   params: Promise<{ locale: string }>
 }
+
+const BASE = 'https://adawat-six.vercel.app'
 
 const catLabels: Record<string, { ar: string; en: string; icon: string }> = {
   finance:    { ar: 'المال والأعمال',   en: 'Finance & Business', icon: '💰' },
@@ -17,14 +20,37 @@ const catLabels: Record<string, { ar: string; en: string; icon: string }> = {
   math:       { ar: 'الرياضيات',       en: 'Math',               icon: '📊' },
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const isRTL = locale === 'ar'
+  const isAr = locale === 'ar'
+  const title = isAr ? 'أدوات — أكثر من 54 أداة مجانية' : 'Adawat — 54+ Free Arabic Tools'
+  const description = isAr
+    ? 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية بدون تسجيل'
+    : 'Free Arabic tools — calculators, converters, and generators for daily tasks. No sign-up needed.'
+  const canonical = `${BASE}/${locale}`
   return {
-    title: isRTL ? 'أدوات — أكثر من 40 أداة مجانية' : 'Adawat — 40+ Free Tools',
-    description: isRTL
-      ? 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية'
-      : 'Free tools website — calculators, converters, generators for daily tasks',
+    title,
+    description,
+    alternates: {
+      canonical,
+      languages: {
+        ar: `${BASE}/ar`,
+        en: `${BASE}/en`,
+        'x-default': `${BASE}/ar`,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'website',
+      images: [{ url: '/og.png', width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
   }
 }
 
@@ -33,8 +59,67 @@ export default async function HomePage({ params }: Props) {
   const isRTL = locale === 'ar'
   const popular = getPopularTools()
 
+  const websiteLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: isRTL ? 'أدوات' : 'Adawat',
+    alternateName: isRTL ? 'Adawat' : 'أدوات',
+    url: BASE,
+    description: isRTL
+      ? 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية'
+      : 'Free Arabic tools — calculators, converters, and generators for daily tasks',
+    inLanguage: ['ar', 'en'],
+    potentialAction: [
+      {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: `${BASE}/ar?q={search_term_string}` },
+        'query-input': 'required name=search_term_string',
+      },
+      {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: `${BASE}/en?q={search_term_string}` },
+        'query-input': 'required name=search_term_string',
+      },
+    ],
+  }
+
+  const orgLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'أدوات',
+    alternateName: 'Adawat',
+    url: BASE,
+    logo: { '@type': 'ImageObject', url: `${BASE}/logos/icon-512.png`, width: 512, height: 512 },
+    description: isRTL
+      ? 'منصة أدوات مجانية على الإنترنت — حاسبات مالية، صحية، إسلامية، ومحولات للجميع'
+      : 'Free online tools platform — financial, health, Islamic calculators and converters for everyone',
+    sameAs: [BASE],
+  }
+
+  const itemListLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: isRTL ? 'أكثر الأدوات استخداماً' : 'Most Popular Tools',
+    url: `${BASE}/${locale}`,
+    numberOfItems: popular.length,
+    itemListElement: popular.map((tool, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'WebApplication',
+        name: isRTL ? tool.name.ar : tool.name.en,
+        url: `${BASE}/${locale}/tools/${tool.slug}`,
+        applicationCategory: 'UtilitiesApplication',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      },
+    })),
+  }
+
   return (
     <div className="relative">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
 
       {/* ===== HERO ===== */}
       <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden hero-grid">
