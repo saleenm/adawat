@@ -14,16 +14,20 @@ type Platform = keyof typeof PLATFORMS
 export default function EcommerceFeesTool({ locale }: { locale: string }) {
   const isAr = locale === 'ar'
   const [price, setPrice] = useState('')
+  const [rates, setRates] = useState<Record<Platform, { pct: string; fixed: string }>>(() =>
+    Object.fromEntries(Object.entries(PLATFORMS).map(([k, v]) => [k, { pct: String(v.pct), fixed: String(v.fixed) }])) as Record<Platform, { pct: string; fixed: string }>)
   const [selected, setSelected] = useState<Platform[]>(['stripe', 'paypal'])
 
   const toggle = (p: Platform) =>
     setSelected(prev => prev.includes(p) ? prev.filter(x => x !== p) : [...prev, p])
 
+  const amount = parseFloat(price) || 0
   const results = selected.map(p => {
-    const pl = PLATFORMS[p]
-    const fee = parseFloat(price) * (pl.pct / 100) + pl.fixed
-    return { ...pl, fee, net: parseFloat(price) - fee, pctLabel: `${pl.pct}%${pl.fixed ? ` + $${pl.fixed}` : ''}` }
+    const fee = amount * ((parseFloat(rates[p].pct) || 0) / 100) + (parseFloat(rates[p].fixed) || 0)
+    return { id: p, name: PLATFORMS[p].name, fee, net: amount - fee }
   })
+  const setRate = (p: Platform, key: 'pct' | 'fixed', value: string) =>
+    setRates(prev => ({ ...prev, [p]: { ...prev[p], [key]: value } }))
 
   return (
     <div className="space-y-5">
@@ -45,13 +49,17 @@ export default function EcommerceFeesTool({ locale }: { locale: string }) {
         </div>
       </div>
 
-      {price && results.length > 0 && (
+      {amount > 0 && results.length > 0 && (
         <div className="space-y-3">
+          <p className="text-xs text-gray-500">{isAr ? 'النسب تقديرية وتختلف حسب دولتك وباقتك ونوع المنتج. عدّلها لتطابق حسابك.' : 'These rates are estimates and vary by country, plan and category. Edit them to match your account.'}</p>
           {results.map(r => (
             <div key={r.name} className="result-box">
               <div className="flex items-center justify-between mb-3">
                 <span className="font-bold text-white">{r.name}</span>
-                <span className="text-xs text-gray-500">{r.pctLabel}</span>
+                <span className="flex items-center gap-1 text-xs text-gray-500" dir="ltr">
+                  <input aria-label={isAr ? 'نسبة العمولة' : 'Fee percentage'} className="tool-input" style={{ width: 70, padding: '4px 8px' }} type="number" value={rates[r.id].pct} onChange={e => setRate(r.id, 'pct', e.target.value)} />% + $
+                  <input aria-label={isAr ? 'الرسوم الثابتة' : 'Fixed fee'} className="tool-input" style={{ width: 70, padding: '4px 8px' }} type="number" value={rates[r.id].fixed} onChange={e => setRate(r.id, 'fixed', e.target.value)} />
+                </span>
               </div>
               <div className="grid grid-cols-3 gap-3 text-center text-sm">
                 <div>
@@ -63,7 +71,7 @@ export default function EcommerceFeesTool({ locale }: { locale: string }) {
                   <p className="font-bold text-red-400">-${r.fee.toFixed(2)}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 text-xs mb-1">{isAr ? 'صافي الربح' : 'Net'}</p>
+                  <p className="text-gray-500 text-xs mb-1">{isAr ? 'يتبقى لك' : 'You keep'}</p>
                   <p className="font-bold text-cyan-400">${r.net.toFixed(2)}</p>
                 </div>
               </div>

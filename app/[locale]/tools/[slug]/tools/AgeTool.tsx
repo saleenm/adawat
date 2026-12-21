@@ -8,7 +8,7 @@ export default function AgeTool({ locale }: { locale: string }) {
 
   const calculate = () => {
     if (!birthDate) return
-    const birth = new Date(birthDate)
+    const birth = new Date(`${birthDate}T00:00`)
     const now = new Date()
     const diffMs = now.getTime() - birth.getTime()
     const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))

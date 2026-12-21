@@ -19,6 +19,10 @@ export default function PercentageTool({ locale }: { locale: string }) {
   const calculate = () => {
     const x = parseFloat(a) || 0
     const y = parseFloat(b) || 0
+    if ((mode === 'is' && y === 0) || (mode === 'change' && x === 0)) {
+      setResult(isRTL ? 'لا يمكن القسمة على صفر' : 'Cannot divide by zero')
+      return
+    }
     if (mode === 'of') setResult(`${((x / 100) * y).toFixed(4).replace(/\.?0+$/, '')}`)
     else if (mode === 'is') setResult(`${((x / y) * 100).toFixed(4).replace(/\.?0+$/, '')}%`)
     else {

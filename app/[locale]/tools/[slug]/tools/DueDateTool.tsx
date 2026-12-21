@@ -8,7 +8,7 @@ export default function DueDateTool({ locale }: { locale: string }) {
 
   const calculate = () => {
     if (!lmp) return
-    const lmpDate = new Date(lmp)
+    const lmpDate = new Date(`${lmp}T00:00`)
     const due = new Date(lmpDate)
     due.setDate(due.getDate() + 280) // Naegele's rule
 
@@ -21,7 +21,7 @@ export default function DueDateTool({ locale }: { locale: string }) {
     const daysLeft = Math.max(0, Math.floor((due.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)))
 
     setResult({
-      dueDate: due.toLocaleDateString(isAr ? 'ar-SA' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+      dueDate: due.toLocaleDateString(isAr ? 'ar-SA-u-ca-gregory' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
       week: Math.max(0, week),
       days: Math.max(0, days),
       trimester,

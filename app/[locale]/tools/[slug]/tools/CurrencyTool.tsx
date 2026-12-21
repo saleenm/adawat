@@ -1,7 +1,7 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-// Static approximate exchange rates relative to USD
+// Fallback rates relative to USD, used only when the live rates cannot load
 const RATES: Record<string, { rate: number; symbol: string; nameAr: string; nameEn: string }> = {
   USD: { rate: 1, symbol: '$', nameAr: 'دولار أمريكي', nameEn: 'US Dollar' },
   SAR: { rate: 3.75, symbol: 'ر.س', nameAr: 'ريال سعودي', nameEn: 'Saudi Riyal' },
@@ -24,10 +24,19 @@ export default function CurrencyTool({ locale }: { locale: string }) {
   const [to, setTo] = useState('SAR')
   const [result, setResult] = useState<number | null>(null)
 
+  const [live, setLive] = useState<{ rates: Record<string, number>; updated: string } | null>(null)
+  useEffect(() => {
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then(r => r.json())
+      .then(d => { if (d.result === 'success') setLive({ rates: d.rates, updated: d.time_last_update_utc }) })
+      .catch(() => {})
+  }, [])
+  const rateOf = (code: string) => live?.rates[code] ?? RATES[code].rate
+
   const convert = () => {
     const a = parseFloat(amount) || 0
-    const usd = a / RATES[from].rate
-    setResult(usd * RATES[to].rate)
+    const usd = a / rateOf(from)
+    setResult(usd * rateOf(to))
   }
 
   const swap = () => {
@@ -73,6 +82,11 @@ export default function CurrencyTool({ locale }: { locale: string }) {
         </div>
       </div>
       <button className="btn-primary w-full mb-5" onClick={convert}>{isRTL ? 'حوّل' : 'Convert'}</button>
+      <p className="text-xs text-gray-500 mb-4">
+        {live
+          ? <>{isRTL ? 'آخر تحديث للأسعار: ' : 'Rates updated: '}{new Date(live.updated).toLocaleDateString(isRTL ? 'ar-SA-u-ca-gregory' : 'en-GB')} · <a className="underline" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></>
+          : (isRTL ? 'تعذّر تحميل أسعار اليوم، والأسعار الظاهرة تقديرية وقديمة.' : 'Live rates could not load. The result uses older, approximate rates.')}
+      </p>
       {result !== null && (
         <div className="result-box text-center">
           <div className="text-gray-400 text-sm mb-2">
@@ -81,7 +95,6 @@ export default function CurrencyTool({ locale }: { locale: string }) {
           <div className="text-3xl font-black text-cyan-400">
             {result.toFixed(4)} {RATES[to].symbol} {to}
           </div>
-          <p className="text-xs text-gray-600 mt-3">{isRTL ? '* أسعار تقريبية، غير مباشرة' : '* Approximate static rates'}</p>
         </div>
       )}
     </div>

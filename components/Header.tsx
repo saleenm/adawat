@@ -61,6 +61,9 @@ export default function Header({ locale }: { locale: string }) {
             <Link href={`${base}/categories`} className="px-3 py-1.5 text-gray-400 hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/10">
               {isRTL ? 'التصنيفات' : 'Categories'}
             </Link>
+            <Link href={`${base}/kids`} className="px-3 py-1.5 text-gray-400 hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/10">
+              {isRTL ? 'أوراق الأطفال' : 'Kids'}
+            </Link>
           </nav>
 
           {/* Header search */}
@@ -146,6 +149,13 @@ export default function Header({ locale }: { locale: string }) {
             className="block py-2 text-gray-400 hover:text-cyan-400"
           >
             {isRTL ? 'التصنيفات' : 'Categories'}
+          </Link>
+          <Link
+            href={`${base}/kids`}
+            onClick={() => setOpen(false)}
+            className="block py-2 text-gray-400 hover:text-cyan-400"
+          >
+            {isRTL ? 'أوراق الأطفال' : 'Kids'}
           </Link>
           <Link
             href={switchPath}

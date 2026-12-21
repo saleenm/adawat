@@ -18,7 +18,7 @@ export default async function PrivacyPage({ params }: Props) {
         { title: 'جمع البيانات', body: 'لا نجمع أي بيانات شخصية من مستخدمينا. جميع العمليات الحسابية تتم في متصفحك ولا ترسل إلى خوادمنا.' },
         { title: 'ملفات تعريف الارتباط (Cookies)', body: 'قد نستخدم ملفات تعريف الارتباط الضرورية فقط لتذكر تفضيلاتك (مثل اللغة المختارة). لا نستخدم ملفات تتبع لأغراض تسويقية.' },
         { title: 'الإعلانات', body: 'يستخدم الموقع Google AdSense لعرض الإعلانات. قد تستخدم Google ملفات تعريف الارتباط لعرض إعلانات ملائمة بناءً على زياراتك السابقة.' },
-        { title: 'التحليلات', body: 'نستخدم Vercel Analytics لفهم كيفية استخدام الموقع بشكل إجمالي دون تتبع الأفراد.' },
+        { title: 'التحليلات', body: 'لا نستخدم أداة تحليلات تتبع الزوار. تستضيف Cloudflare الموقع وقد تسجّل بيانات تقنية مثل عنوان IP لحمايته.' },
         { title: 'روابط خارجية', body: 'قد يحتوي الموقع على روابط لمواقع خارجية. لسنا مسؤولين عن سياسات الخصوصية لتلك المواقع.' },
         { title: 'التواصل', body: 'إذا كان لديك أي استفسار بشأن الخصوصية، يمكنك التواصل معنا عبر البريد الإلكتروني.' },
       ]
@@ -26,7 +26,7 @@ export default async function PrivacyPage({ params }: Props) {
         { title: 'Data Collection', body: 'We do not collect any personal data from our users. All calculations happen in your browser and are never sent to our servers.' },
         { title: 'Cookies', body: 'We may use essential cookies only to remember your preferences (such as your chosen language). We do not use tracking cookies for marketing purposes.' },
         { title: 'Advertising', body: 'This website uses Google AdSense to display ads. Google may use cookies to show relevant ads based on your past visits.' },
-        { title: 'Analytics', body: 'We use Vercel Analytics to understand website usage in aggregate without tracking individuals.' },
+        { title: 'Analytics', body: 'We do not use visitor tracking analytics. Cloudflare hosts the site and may log technical data such as IP addresses to protect it.' },
         { title: 'External Links', body: 'The website may contain links to external sites. We are not responsible for the privacy policies of those sites.' },
         { title: 'Contact', body: 'If you have any questions about our privacy policy, you can reach us via email.' },
       ]

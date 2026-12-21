@@ -16,7 +16,8 @@ export default function SavingsGoalTool({ locale }: { locale: string }) {
     const r = parseFloat(rate) / 100 / 12
 
     if (!g || !m) return
-    const needed = g - c
+    // Current savings earn the same return until the goal date
+    const needed = g - c * Math.pow(1 + r, m)
     if (needed <= 0) { setResult({ monthly: 0, total: 0, interest: 0 }); return }
 
     let monthly: number
@@ -26,7 +27,7 @@ export default function SavingsGoalTool({ locale }: { locale: string }) {
       monthly = (needed * r) / (Math.pow(1 + r, m) - 1)
     }
     const total = monthly * m
-    setResult({ monthly, total, interest: total - needed })
+    setResult({ monthly, total, interest: g - c - total })
   }
 
   return (

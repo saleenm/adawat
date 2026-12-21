@@ -225,3 +225,15 @@ input[type="checkbox"] {
   height: 16px;
   cursor: pointer;
 }
+
+/* Printing the name tracing sheet: only the sheet, on one A4 page */
+@media print {
+  @page { size: A4; margin: 0; }
+  html:has(.print-sheet), html:has(.print-sheet) body { height: 296mm; min-height: 0; overflow: hidden; background: #fff !important; }
+  /* Everything around the sheet collapses, so no blank second page is printed */
+  body:has(.print-sheet) * { visibility: hidden; min-height: 0 !important; }
+  body:has(.print-sheet) > * { height: 0; overflow: hidden; }
+  body:has(.print-sheet) .print-sheet, body:has(.print-sheet) .print-sheet * { visibility: visible; }
+  body:has(.print-sheet) .print-sheet { position: fixed; inset: 0; width: 210mm; height: 296mm; border-radius: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }

@@ -27,6 +27,9 @@ export default function Footer({ locale }: { locale: string }) {
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs text-gray-600">
+            <Link href={`${base}/kids`} className="hover:text-cyan-400 transition-colors">
+              {isRTL ? 'أوراق الأطفال' : 'Kids worksheets'}
+            </Link>
             <Link href={`${base}/about`} className="hover:text-cyan-400 transition-colors">
               {isRTL ? 'من نحن' : 'About'}
             </Link>

@@ -266,7 +266,7 @@ export default async function ToolPage({ params }: Props) {
                 border: '1px solid rgba(6,182,212,0.3)',
               }}
             >
-              {isRTL ? 'شائع' : 'Popular'}
+              {isRTL ? 'مختارة' : 'Featured'}
             </span>
           )}
           {tool.isNew && (

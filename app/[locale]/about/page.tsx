@@ -9,10 +9,10 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const isRTL = locale === 'ar'
   return {
-    title: isRTL ? 'من نحن | أدوات' : 'About | Adawat',
+    title: isRTL ? 'من نحن' : 'About',
     description: isRTL
-      ? 'تعرف على موقع أدوات — أكثر من 40 أداة مجانية لمهامك اليومية بدون تسجيل'
-      : 'Learn about Adawat — 40+ free tools for your daily tasks with no sign-up required',
+      ? 'تعرف على موقع أدوات — أدوات مجانية لمهامك اليومية بدون تسجيل'
+      : 'Learn about Adawat — free tools for your daily tasks with no sign-up required',
   }
 }
 
@@ -35,16 +35,16 @@ export default async function AboutPage({ params }: Props) {
       icon: '🔒',
       title: { ar: 'خصوصيتك محمية', en: 'Your Privacy Protected' },
       body: {
-        ar: 'لا نحفظ أي بيانات تدخلها. كل العمليات تتم محلياً في جهازك فقط.',
-        en: 'We never store any data you enter. All operations happen locally on your device.',
+        ar: 'لا نحفظ أي بيانات تدخلها. الحسابات تتم في جهازك، ومحول العملات وحده يجلب الأسعار من الإنترنت.',
+        en: 'We never store what you enter. Calculations run on your device, and only the currency converter loads rates from the internet.',
       },
     },
     {
       icon: '🆓',
       title: { ar: 'مجاني 100%', en: '100% Free' },
       body: {
-        ar: 'لا اشتراكات، لا بطاقات ائتمانية، لا تسجيل. كل الأدوات مجانية للأبد.',
-        en: 'No subscriptions, no credit cards, no sign-up. Every tool is free forever.',
+        ar: 'لا اشتراكات، لا بطاقات ائتمانية، لا تسجيل. كل الأدوات مجانية.',
+        en: 'No subscriptions, no credit cards, no sign-up. Every tool is free.',
       },
     },
     {

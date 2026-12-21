@@ -1,45 +1,31 @@
 'use client'
 import { useState } from 'react'
 
-// Hijri conversion using the Umalqura algorithm approximation
-function gregorianToHijri(gYear: number, gMonth: number, gDay: number): { year: number; month: number; day: number } {
-  // Julian Day Number
-  const jd = Math.floor((1461 * (gYear + 4800 + Math.floor((gMonth - 14) / 12))) / 4) +
-    Math.floor((367 * (gMonth - 2 - 12 * Math.floor((gMonth - 14) / 12))) / 12) -
-    Math.floor((3 * Math.floor((gYear + 4900 + Math.floor((gMonth - 14) / 12)) / 100)) / 4) +
-    gDay - 32075
+// Umm al-Qura calendar (the official Saudi calendar), as built into the browser
+const UMALQURA = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' })
+type Ymd = { year: number; month: number; day: number }
 
-  const l = jd - 1948440 + 10632
-  const n = Math.floor((l - 1) / 10631)
-  const l2 = l - 10631 * n + 354
-  const j = Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) +
-    Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238)
-  const l3 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
-    Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29
-  const month = Math.floor((24 * l3) / 709)
-  const day = l3 - Math.floor((709 * month) / 24)
-  const year = 30 * n + j - 30
-  return { year, month, day }
+function toHijri(utc: number): Ymd {
+  const part = (type: string) => parseInt(UMALQURA.formatToParts(utc).find(p => p.type === type)?.value ?? '')
+  return { year: part('year'), month: part('month'), day: part('day') }
 }
 
-function hijriToGregorian(hYear: number, hMonth: number, hDay: number): { year: number; month: number; day: number } {
-  const jd = Math.floor((11 * hYear + 3) / 30) +
-    Math.floor(354 * hYear) +
-    Math.floor(30 * hMonth) -
-    Math.floor((hMonth - 1) / 2) +
-    hDay + 1948440 - 385
+function gregorianToHijri(year: number, month: number, day: number): Ymd {
+  return toHijri(Date.UTC(year, month - 1, day))
+}
 
-  const l = jd + 68569
-  const n = Math.floor((4 * l) / 146097)
-  const l2 = l - Math.floor((146097 * n + 3) / 4)
-  const i = Math.floor((4000 * (l2 + 1)) / 1461001)
-  const l3 = l2 - Math.floor((1461 * i) / 4) + 31
-  const j = Math.floor((80 * l3) / 2447)
-  const day = l3 - Math.floor((2447 * j) / 80)
-  const l4 = Math.floor(j / 11)
-  const month = j + 2 - 12 * l4
-  const year = 100 * (n - 49) + i + l4
-  return { year, month, day }
+/** Null when the Hijri date does not exist (for example the 30th of a 29-day month). */
+function hijriToGregorian(year: number, month: number, day: number): Ymd | null {
+  const DAY = 86400000
+  const guess = Date.UTC(622, 6, 19) + Math.round((year - 1) * 354.36707 + (month - 1) * 29.530589 + day - 1) * DAY
+  for (let i = -5; i <= 5; i++) {
+    const h = toHijri(guess + i * DAY)
+    if (h.year === year && h.month === month && h.day === day) {
+      const d = new Date(guess + i * DAY)
+      return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }
+    }
+  }
+  return null
 }
 
 const HIJRI_MONTHS_AR = ['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الثانية','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة']
@@ -57,17 +43,18 @@ export default function HijriTool({ locale }: { locale: string }) {
   const convert = () => {
     if (mode === 'toHijri') {
       if (!date) return
-      const d = new Date(date)
-      const h = gregorianToHijri(d.getFullYear(), d.getMonth() + 1, d.getDate())
+      const [y, m, d] = date.split('-').map(Number)
+      const h = gregorianToHijri(y, m, d)
       const monthName = isRTL ? HIJRI_MONTHS_AR[h.month - 1] : HIJRI_MONTHS_EN[h.month - 1]
-      setResult(`${h.day} ${monthName} ${h.year} هـ`)
+      setResult(`${h.day} ${monthName} ${h.year} ${isRTL ? 'هـ' : 'AH'}`)
     } else {
       const y = parseInt(hijriYear)
       const m = parseInt(hijriMonth)
       const d = parseInt(hijriDay)
       if (!y || !d) return
       const g = hijriToGregorian(y, m, d)
-      setResult(`${g.day}/${g.month}/${g.year}`)
+      if (!g) { setResult(isRTL ? 'هذا اليوم غير موجود في هذا الشهر' : 'That day does not exist in this month'); return }
+      setResult(new Date(Date.UTC(g.year, g.month - 1, g.day)).toLocaleDateString(isRTL ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))
     }
   }
 
@@ -102,7 +89,7 @@ export default function HijriTool({ locale }: { locale: string }) {
         <div className="grid grid-cols-3 gap-3 mb-5">
           <div>
             <label className="tool-label">{isRTL ? 'السنة' : 'Year'}</label>
-            <input className="tool-input" type="number" value={hijriYear} onChange={e => setHijriYear(e.target.value)} placeholder="1446" />
+            <input className="tool-input" type="number" value={hijriYear} onChange={e => setHijriYear(e.target.value)} placeholder="1448" />
           </div>
           <div>
             <label className="tool-label">{isRTL ? 'الشهر' : 'Month'}</label>

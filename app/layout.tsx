@@ -5,7 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'أدوات — أكثر من 40 أداة مجانية', template: '%s | أدوات' },
+  title: { default: 'أدوات — أدوات مجانية بالعربي', template: '%s | أدوات' },
   description: 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية',
   robots: { index: true, follow: true },
   verification: { google: 'sDzwcgIdvyo9Ro2QYcV3kh9TPr3Uh3zGiVftTAxKQmY' },

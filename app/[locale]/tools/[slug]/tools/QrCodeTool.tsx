@@ -16,7 +16,7 @@ export default function QrCodeTool({ locale }: { locale: string }) {
       const dataUrl = await QRCode.toDataURL(text, {
         width: 300,
         margin: 2,
-        color: { dark: '#ffffff', light: '#02040f' },
+        color: { dark: '#000000', light: '#ffffff' },
         errorCorrectionLevel: 'H',
       })
       setQrDataUrl(dataUrl)
@@ -34,7 +34,7 @@ export default function QrCodeTool({ locale }: { locale: string }) {
   }
 
   const presets = [
-    { label: 'https://...', value: 'https://adawat.vercel.app' },
+    { label: 'https://...', value: 'https://adawat.saleenm.workers.dev' },
     { label: isRTL ? 'واتساب' : 'WhatsApp', value: 'https://wa.me/966500000000' },
     { label: isRTL ? 'نص' : 'Text', value: isRTL ? 'مرحباً بالعالم!' : 'Hello World!' },
   ]

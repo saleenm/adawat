@@ -4,8 +4,9 @@ import { useState } from 'react'
 export default function ZakatGoldTool({ locale }: { locale: string }) {
   const isRTL = locale === 'ar'
   const [type, setType] = useState<'gold' | 'silver'>('gold')
+  const [karat, setKarat] = useState('24')
   const [weight, setWeight] = useState('')
-  const [pricePerGram, setPricePerGram] = useState(type === 'gold' ? '250' : '3')
+  const [pricePerGram, setPricePerGram] = useState('')
   const [result, setResult] = useState<{ value: number; zakat: number; eligible: boolean } | null>(null)
 
   // Nisab: 85g gold or 595g silver
@@ -17,14 +18,16 @@ export default function ZakatGoldTool({ locale }: { locale: string }) {
     const p = parseFloat(pricePerGram) || 0
     const value = w * p
     const nisabGrams = type === 'gold' ? NISAB_GOLD_G : NISAB_SILVER_G
-    const eligible = w >= nisabGrams
+    // Lower karats count by their pure gold content
+    const pure = type === 'gold' ? (w * parseInt(karat)) / 24 : w
+    const eligible = pure >= nisabGrams
     const zakat = eligible ? value * 0.025 : 0
     setResult({ value, zakat, eligible })
   }
 
   const handleTypeChange = (t: 'gold' | 'silver') => {
     setType(t)
-    setPricePerGram(t === 'gold' ? '250' : '3')
+    setPricePerGram('')
     setResult(null)
   }
 
@@ -53,21 +56,29 @@ export default function ZakatGoldTool({ locale }: { locale: string }) {
             ))}
           </div>
         </div>
+        {type === 'gold' && (
+          <div>
+            <label className="tool-label">{isRTL ? 'العيار' : 'Karat'}</label>
+            <select className="tool-select" value={karat} onChange={e => { setKarat(e.target.value); setResult(null) }}>
+              {['24', '22', '21', '18'].map(k => <option key={k} value={k}>{k}</option>)}
+            </select>
+          </div>
+        )}
         <div>
           <label className="tool-label">{isRTL ? 'الوزن (جرام)' : 'Weight (grams)'}</label>
           <input className="tool-input" type="number" value={weight} onChange={e => setWeight(e.target.value)} placeholder={type === 'gold' ? '85' : '595'} />
           <p className="text-xs text-gray-500 mt-1">
             {isRTL
-              ? `النصاب: ${type === 'gold' ? NISAB_GOLD_G : NISAB_SILVER_G} جرام`
-              : `Nisab: ${type === 'gold' ? NISAB_GOLD_G : NISAB_SILVER_G} grams`}
+              ? `النصاب: ${type === 'gold' ? NISAB_GOLD_G : NISAB_SILVER_G} جرام${type === 'gold' ? ' من الذهب الخالص' : ''}`
+              : `Nisab: ${type === 'gold' ? NISAB_GOLD_G : NISAB_SILVER_G} grams${type === 'gold' ? ' of pure gold' : ''}`}
           </p>
         </div>
         <div>
-          <label className="tool-label">{isRTL ? 'سعر الجرام (ريال)' : 'Price per gram (SAR)'}</label>
+          <label className="tool-label">{isRTL ? 'سعر الجرام اليوم حسب عيارك (ريال)' : 'Price per gram today, for your karat (SAR)'}</label>
           <input className="tool-input" type="number" value={pricePerGram} onChange={e => setPricePerGram(e.target.value)} />
         </div>
       </div>
-      <button className="btn-primary w-full mb-5" onClick={calculate}>{isRTL ? 'احسب الزكاة' : 'Calculate Zakat'}</button>
+      <button className="btn-primary w-full mb-5" onClick={calculate} disabled={!(parseFloat(weight) > 0 && parseFloat(pricePerGram) > 0)}>{isRTL ? 'احسب الزكاة' : 'Calculate Zakat'}</button>
       {result && (
         <div className="result-box space-y-3">
           <div className="flex justify-between border-b border-cyan-900/20 pb-2">

@@ -22,8 +22,11 @@ function numberToArabicWords(n: number, currency = 'ريال'): string {
   if (n === 0) return `صفر ${currency}`
   if (n < 0) return `سالب ${numberToArabicWords(-n, currency)}`
 
-  const intPart = Math.floor(n)
-  const decPart = Math.round((n - intPart) * 100)
+  // Kuwaiti dinars have 1,000 fils; the other currencies have 100 subunits
+  const units = currency === 'دينار كويتي' ? 1000 : 100
+  const total = Math.round(n * units)
+  const intPart = Math.floor(total / units)
+  const decPart = total % units
 
   const billions = Math.floor(intPart / 1_000_000_000)
   const millions = Math.floor((intPart % 1_000_000_000) / 1_000_000)
@@ -31,14 +34,31 @@ function numberToArabicWords(n: number, currency = 'ريال'): string {
   const remainder = intPart % 1_000
 
   const parts: string[] = []
-  if (billions) parts.push(`${convertGroup(billions)} مليار`)
-  if (millions) parts.push(`${convertGroup(millions)} مليون`)
-  if (thousands) parts.push(`${convertGroup(thousands)} ألف`)
+  // Right before the currency the number is in construct form: ألفا ريال، أحد عشر ألف ريال
+  const word = (n: number, last: boolean, one: string, few: string) =>
+    scale(n, one, last ? `${one}ا` : `${one}ان`, few, last ? one : `${one}اً`)
+  if (billions) parts.push(word(billions, !millions && !thousands && !remainder, 'مليار', 'مليارات'))
+  if (millions) parts.push(word(millions, !thousands && !remainder, 'مليون', 'ملايين'))
+  if (thousands) parts.push(word(thousands, !remainder, 'ألف', 'آلاف'))
   if (remainder) parts.push(convertGroup(remainder))
 
-  let result = parts.join(' و') + ` ${currency}`
-  if (decPart) result += ` و${convertGroup(decPart)} هللة`
+  let result = `${parts.join(' و') || 'صفر'} ${currency}`
+  if (decPart) result += ` و${convertGroup(decPart)} ${SUBUNITS[currency] ?? 'جزء من مئة'}`
   return result
+}
+
+/** ألف، ألفان، ثلاثة آلاف، أحد عشر ألفاً، مئة ألف */
+function scale(n: number, one: string, two: string, few: string, many: string): string {
+  if (n === 1) return one
+  if (n === 2) return two
+  const r = n % 100
+  if (r >= 3 && r <= 10) return `${convertGroup(n)} ${few}`
+  if (r >= 11) return `${convertGroup(n)} ${many}`
+  return `${convertGroup(n)} ${one}`
+}
+
+const SUBUNITS: Record<string, string> = {
+  'ريال سعودي': 'هللة', 'درهم إماراتي': 'فلس', 'دينار كويتي': 'فلس', 'جنيه مصري': 'قرش', 'دولار أمريكي': 'سنت', 'يورو': 'سنت',
 }
 
 const CURRENCIES = [

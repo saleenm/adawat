@@ -1,5 +1,6 @@
 import { SITE_URL } from '@/lib/site'
 import { Metadata } from 'next'
+import Link from 'next/link'
 import ToolCard from '@/components/ToolCard'
 import SearchBar from '@/components/SearchBar'
 import { TOOLS, CATEGORIES, getPopularTools, getToolsByCategory } from '@/lib/tools'
@@ -24,7 +25,7 @@ const catLabels: Record<string, { ar: string; en: string; icon: string }> = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const isAr = locale === 'ar'
-  const title = isAr ? 'أدوات — أكثر من 54 أداة مجانية' : 'Adawat — 54+ Free Arabic Tools'
+  const title = isAr ? `أدوات — ${TOOLS.length} أداة مجانية بالعربي` : `Adawat — ${TOOLS.length} Free Arabic Tools`
   const description = isAr
     ? 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية بدون تسجيل'
     : 'Free Arabic tools — calculators, converters, and generators for daily tasks. No sign-up needed.'
@@ -90,7 +91,7 @@ export default async function HomePage({ params }: Props) {
     name: 'أدوات',
     alternateName: 'Adawat',
     url: BASE,
-    logo: { '@type': 'ImageObject', url: `${BASE}/logos/icon-512.png`, width: 512, height: 512 },
+    logo: { '@type': 'ImageObject', url: `${BASE}/icon-512.png`, width: 512, height: 512 },
     description: isRTL
       ? 'منصة أدوات مجانية على الإنترنت — حاسبات مالية، صحية، إسلامية، ومحولات للجميع'
       : 'Free online tools platform — financial, health, Islamic calculators and converters for everyone',
@@ -100,7 +101,7 @@ export default async function HomePage({ params }: Props) {
   const itemListLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: isRTL ? 'أكثر الأدوات استخداماً' : 'Most Popular Tools',
+    name: isRTL ? 'أدوات مختارة' : 'Featured tools',
     url: `${BASE}/${locale}`,
     numberOfItems: popular.length,
     itemListElement: popular.map((tool, i) => ({
@@ -209,7 +210,7 @@ export default async function HomePage({ params }: Props) {
                 className="w-2 h-2 rounded-full animate-pulse-glow"
                 style={{ background: '#06b6d4', boxShadow: '0 0 8px #06b6d4' }}
               />
-              {isRTL ? `${TOOLS.length}+ أداة مجانية • بدون تسجيل` : `${TOOLS.length}+ Free Tools • No Sign-up`}
+              {isRTL ? `${TOOLS.length} أداة مجانية • بدون تسجيل` : `${TOOLS.length} Free Tools • No Sign-up`}
             </div>
           </div>
 
@@ -229,16 +230,16 @@ export default async function HomePage({ params }: Props) {
             style={{ color: 'rgba(148,163,184,0.9)', lineHeight: 1.8 }}
           >
             {isRTL
-              ? 'أكثر من 40 أداة مجانية لمهامك اليومية — حاسبات، محولات، ومولدات'
-              : 'Over 40 free tools for your daily tasks — calculators, converters & generators'}
+              ? 'حاسبات ومحولات ومولدات لمهامك اليومية، تعمل مباشرة في متصفحك'
+              : 'Calculators, converters and generators for your daily tasks, right in your browser'}
           </p>
 
           {/* Stats row */}
           <div className="animate-fade-up-2 flex items-center justify-center gap-6 md:gap-12 mb-10 flex-wrap">
             {[
-              { val: `${TOOLS.length}+`, label: isRTL ? 'أداة' : 'Tools', icon: '🔧' },
+              { val: `${TOOLS.length}`, label: isRTL ? 'أداة' : 'Tools', icon: '🔧' },
               { val: '100%', label: isRTL ? 'مجاناً' : 'Free', icon: '✨' },
-              { val: '2', label: isRTL ? 'لغة' : 'Languages', icon: '🌐' },
+              { val: '2', label: isRTL ? 'لغتان' : 'Languages', icon: '🌐' },
               { val: '0', label: isRTL ? 'تسجيل' : 'Sign-up', icon: '🚀' },
             ].map(({ val, label, icon }) => (
               <div key={label} className="text-center">
@@ -280,11 +281,22 @@ export default async function HomePage({ params }: Props) {
       {/* ===== TOOLS SECTIONS ===== */}
       <div className="max-w-7xl mx-auto px-4 pb-20">
 
+        {/* Kids worksheets */}
+        <Link href={`/${locale}/kids`} className="mb-16 flex flex-col items-center gap-6 rounded-3xl bg-[#FFF4D6] p-7 text-center text-[#262640] transition-transform hover:-translate-y-0.5 sm:flex-row sm:text-start">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/kids/owl.webp" alt="" width={94} height={130} className="h-32 w-auto" />
+          <span className="flex-1">
+            <span className="mb-1 block text-2xl font-black">{isRTL ? 'أوراق عمل مجانية للأطفال' : 'Free worksheets for kids'}</span>
+            <span className="block leading-relaxed">{isRTL ? 'اصنع ورقة تتبّع بأي اسم، أو حمّل أوراق صِل النقاط ولوّن حسب الرقم واطبعها.' : 'Make a tracing sheet with any name, or print connect-the-dots and color-by-number pages.'}</span>
+          </span>
+          <span className="rounded-xl bg-[#FF6B5B] px-7 py-3 font-black text-white">{isRTL ? 'افتح الأوراق' : 'Open worksheets'}</span>
+        </Link>
+
         {/* Popular */}
         <section id="popular" className="mb-16 scroll-mt-20">
           <div className="flex items-center gap-3 mb-7">
             <div className="section-bar" />
-            <h2 className="text-xl font-black text-white">{isRTL ? '⚡ الأكثر استخداماً' : '⚡ Most Popular'}</h2>
+            <h2 className="text-xl font-black text-white">{isRTL ? '⚡ أدوات مختارة' : '⚡ Featured tools'}</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {popular.map(tool => (
