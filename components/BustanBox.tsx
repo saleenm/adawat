@@ -8,7 +8,7 @@ export default function BustanBox({ locale }: { locale: string }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/kids/owl.webp" alt="" width={80} height={110} className="h-28 w-auto" />
       <div className="flex-1">
-        <h2 className="mb-1 text-lg font-black">{isRTL ? 'بستان المعرفة' : 'Bustan Al-Marifa'}</h2>
+        <h2 className="mb-1 text-lg font-black">{isRTL ? 'بستان المعرفة' : 'Bustan Al-Maarifa'}</h2>
         <p className="text-sm leading-relaxed">
           {isRTL
             ? 'كتب أوراق عمل كاملة للروضة والبيت: الحروف، الأرقام، التلوين، صِل النقاط، وتتبّع الخطوط.'

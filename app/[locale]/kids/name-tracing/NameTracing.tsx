@@ -109,7 +109,7 @@ export default function NameTracing({ locale }: { locale: string }) {
             </g>
           )
         })}
-        <text x="105" y="284" textAnchor="middle" fontSize="3.6" fill="#999" fontFamily="'Cairo Variable', sans-serif">{isRTL ? 'بستان المعرفة · adawat.saleenm.workers.dev' : 'Bustan Al-Marifa · adawat.saleenm.workers.dev'}</text>
+        <text x="105" y="284" textAnchor="middle" fontSize="3.6" fill="#999" fontFamily="'Cairo Variable', sans-serif">{isRTL ? 'بستان المعرفة · adawat.saleenm.workers.dev' : 'Bustan Al-Maarifa · adawat.saleenm.workers.dev'}</text>
       </svg>
     </div>
   )
