@@ -25,11 +25,13 @@ export default function CurrencyTool({ locale }: { locale: string }) {
   const [result, setResult] = useState<number | null>(null)
 
   const [live, setLive] = useState<{ rates: Record<string, number>; updated: string } | null>(null)
+  const [loading, setLoading] = useState(true)
   useEffect(() => {
     fetch('https://open.er-api.com/v6/latest/USD')
       .then(r => r.json())
       .then(d => { if (d.result === 'success') setLive({ rates: d.rates, updated: d.time_last_update_utc }) })
       .catch(() => {})
+      .finally(() => setLoading(false))
   }, [])
   const rateOf = (code: string) => live?.rates[code] ?? RATES[code].rate
 
@@ -85,6 +87,7 @@ export default function CurrencyTool({ locale }: { locale: string }) {
       <p className="text-xs text-gray-500 mb-4">
         {live
           ? <>{isRTL ? 'آخر تحديث للأسعار: ' : 'Rates updated: '}{new Date(live.updated).toLocaleDateString(isRTL ? 'ar-SA-u-ca-gregory' : 'en-GB')} · <a className="underline" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></>
+          : loading ? (isRTL ? 'جاري تحميل أسعار اليوم…' : 'Loading today’s rates…')
           : (isRTL ? 'تعذّر تحميل أسعار اليوم، والأسعار الظاهرة تقديرية وقديمة.' : 'Live rates could not load. The result uses older, approximate rates.')}
       </p>
       {result !== null && (
