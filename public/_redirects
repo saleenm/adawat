@@ -1,0 +1,5 @@
+/ /ar 302
+/categories /ar/categories 302
+/about /ar/about 302
+/privacy /ar/privacy 302
+/tools/* /ar/tools/:splat 302

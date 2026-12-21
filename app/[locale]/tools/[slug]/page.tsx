@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Metadata } from 'next'
@@ -5,7 +6,7 @@ import { getToolBySlug, getRelatedTools, TOOLS } from '@/lib/tools'
 import ToolCard from '@/components/ToolCard'
 import ShareButton from '@/components/ShareButton'
 
-const BASE = 'https://adawat-six.vercel.app'
+const BASE = SITE_URL
 
 // Tool UIs — all client components
 import ZakatTool from './tools/ZakatTool'

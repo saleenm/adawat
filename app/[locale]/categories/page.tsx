@@ -1,8 +1,9 @@
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import { Metadata } from 'next'
 import { CATEGORIES, getToolsByCategory } from '@/lib/tools'
 
-const BASE = 'https://adawat-six.vercel.app'
+const BASE = SITE_URL
 
 interface Props {
   params: Promise<{ locale: string }>

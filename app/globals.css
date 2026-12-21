@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root { --font-cairo: 'Cairo', sans-serif; }
+:root { --font-cairo: 'Cairo Variable', sans-serif; }
 * { box-sizing: border-box; }
 body { font-family: var(--font-cairo), sans-serif; }
 

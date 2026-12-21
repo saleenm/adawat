@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site'
 import { Metadata } from 'next'
 import ToolCard from '@/components/ToolCard'
 import SearchBar from '@/components/SearchBar'
@@ -7,7 +8,7 @@ interface Props {
   params: Promise<{ locale: string }>
 }
 
-const BASE = 'https://adawat-six.vercel.app'
+const BASE = SITE_URL
 
 const catLabels: Record<string, { ar: string; en: string; icon: string }> = {
   finance:    { ar: 'المال والأعمال',   en: 'Finance & Business', icon: '💰' },

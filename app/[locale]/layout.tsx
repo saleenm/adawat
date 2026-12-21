@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages } from 'next-intl/server'
+import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -11,6 +11,8 @@ interface Props {
   params: Promise<{ locale: string }>
 }
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   return SUPPORTED.map(locale => ({ locale }))
 }
@@ -18,6 +20,7 @@ export async function generateStaticParams() {
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params
   if (!SUPPORTED.includes(locale)) notFound()
+  setRequestLocale(locale)
   const messages = await getMessages()
   const isRTL = locale === 'ar'
   return (

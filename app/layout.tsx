@@ -1,15 +1,10 @@
+import { SITE_URL } from '@/lib/site'
 import type { Metadata } from 'next'
-import { Cairo } from 'next/font/google'
+import '@fontsource-variable/cairo'
 import './globals.css'
 
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-cairo',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-})
-
 export const metadata: Metadata = {
-  metadataBase: new URL('https://adawat-six.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'أدوات — أكثر من 40 أداة مجانية', template: '%s | أدوات' },
   description: 'موقع أدوات مجانية — حاسبات، محولات، ومولدات تساعدك في مهامك اليومية',
   robots: { index: true, follow: true },
@@ -24,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html suppressHydrationWarning className={cairo.variable}>
+    <html suppressHydrationWarning>
       <head>
         <script
           async
@@ -35,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         suppressHydrationWarning
         className="bg-[#02040f] text-gray-100 antialiased min-h-screen"
-        style={{ fontFamily: 'var(--font-cairo), sans-serif' }}
+        style={{ fontFamily: "'Cairo Variable', sans-serif" }}
       >
         {children}
       </body>

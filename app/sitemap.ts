@@ -1,8 +1,11 @@
+import { SITE_URL } from '@/lib/site'
 import { MetadataRoute } from 'next'
 import { TOOLS } from '@/lib/tools'
 
-const BASE = 'https://adawat-six.vercel.app'
+const BASE = SITE_URL
 const LOCALES = ['ar', 'en']
+
+export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ['', '/categories', '/about', '/privacy']
