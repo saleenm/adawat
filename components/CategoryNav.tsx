@@ -23,10 +23,15 @@ export default function CategoryNav({ items, label }: { items: { id: string; nam
   useEffect(() => {
     const el = list.current?.querySelector<HTMLElement>(`[data-id="${active}"]`)
     if (!el || !list.current) return
-    setMark({ x: el.offsetLeft, w: el.offsetWidth })
+    const measure = () => setMark({ x: el.offsetLeft, w: el.offsetWidth })
+    measure()
+    // Labels change width when the web font arrives
+    const watch = new ResizeObserver(measure)
+    watch.observe(list.current)
     const box = list.current.parentElement!
     const a = el.getBoundingClientRect(), b = box.getBoundingClientRect()
     if (a.left < b.left + 16 || a.right > b.right - 16) box.scrollBy({ left: a.left - b.left - b.width / 2 + a.width / 2, behavior: 'smooth' })
+    return () => watch.disconnect()
   }, [active])
 
   return (
