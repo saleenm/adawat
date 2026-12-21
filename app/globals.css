@@ -13,7 +13,7 @@
 }
 :root { --font-cairo: 'Alexandria Variable', sans-serif; --out: cubic-bezier(0.16, 1, 0.3, 1); }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; accent-color: var(--color-brand); scrollbar-color: #A9B8AD var(--color-paper); }
+html { accent-color: var(--color-brand); scrollbar-color: #A9B8AD var(--color-paper); }
 body { font-family: var(--font-cairo); font-weight: 400; }
 h1, h2, h3 { text-wrap: balance; }
 .font-black { font-weight: 800; }
@@ -100,7 +100,6 @@ input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
 ::view-transition-new(root) { animation-duration: .22s; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .digit-reel, .cat-mark { transition: none; }
   .result-box { animation: none; }
   .search-dialog { transform: none; }
