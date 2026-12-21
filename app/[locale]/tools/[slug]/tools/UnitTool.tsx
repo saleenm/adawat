@@ -117,9 +117,9 @@ export default function UnitTool({ locale }: { locale: string }) {
             onClick={() => handleCatChange(c.val)}
             className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
             style={{
-              background: cat === c.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: cat === c.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-              color: cat === c.val ? 'white' : '#9ca3af',
+              background: cat === c.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: cat === c.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+              color: cat === c.val ? 'white' : '#4F5D55',
             }}
           >
             {c.label}
@@ -149,8 +149,8 @@ export default function UnitTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={convert}>{isRTL ? 'حوّل' : 'Convert'}</button>
       {result !== null && (
         <div className="result-box text-center">
-          <div className="text-gray-400 text-sm mb-2">{value} {from} =</div>
-          <div className="text-3xl font-black text-cyan-400">
+          <div className="text-mute text-sm mb-2">{value} {from} =</div>
+          <div className="text-3xl font-black text-brand">
             {result.toFixed(6).replace(/\.?0+$/, '')} {to}
           </div>
         </div>

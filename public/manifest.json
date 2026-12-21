@@ -4,8 +4,8 @@
   "description": "أدوات مجانية لمهامك اليومية — حاسبات، محولات، ومولدات",
   "start_url": "/ar",
   "display": "standalone",
-  "background_color": "#02040f",
-  "theme_color": "#06b6d4",
+  "background_color": "#EEF2ED",
+  "theme_color": "#0E6B45",
   "lang": "ar",
   "dir": "rtl",
   "icons": [

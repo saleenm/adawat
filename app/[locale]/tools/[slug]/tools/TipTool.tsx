@@ -36,9 +36,9 @@ export default function TipTool({ locale }: { locale: string }) {
                 onClick={() => setTipPct(String(t))}
                 className="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all"
                 style={{
-                  background: tipPct === String(t) ? 'rgba(6,182,212,0.2)' : 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(6,182,212,0.2)',
-                  color: tipPct === String(t) ? '#06b6d4' : '#6b7280',
+                  background: tipPct === String(t) ? 'rgba(14,107,69,0.2)' : 'rgba(24,35,28,0.04)',
+                  border: '1px solid rgba(14,107,69,0.2)',
+                  color: tipPct === String(t) ? '#0E6B45' : '#4F5D55',
                 }}
               >
                 {t}%
@@ -59,9 +59,9 @@ export default function TipTool({ locale }: { locale: string }) {
           {parseInt(people) > 1 && (
             <>
               <Row label={isRTL ? 'البقشيش للفرد' : 'Tip per person'} value={result.tipPerPerson.toFixed(2)} />
-              <div className="pt-2 border-t border-cyan-900/30 text-center">
-                <div className="text-gray-400 text-sm mb-1">{isRTL ? 'المبلغ للفرد' : 'Per person total'}</div>
-                <div className="text-3xl font-black text-cyan-400">{result.perPerson.toFixed(2)}</div>
+              <div className="pt-2 border-t border-line text-center">
+                <div className="text-mute text-sm mb-1">{isRTL ? 'المبلغ للفرد' : 'Per person total'}</div>
+                <div className="text-3xl font-black text-brand">{result.perPerson.toFixed(2)}</div>
               </div>
             </>
           )}
@@ -73,9 +73,9 @@ export default function TipTool({ locale }: { locale: string }) {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between border-b border-cyan-900/20 pb-2">
-      <span className="text-gray-400 text-sm">{label}</span>
-      <span className="text-white font-bold">{value}</span>
+    <div className="flex justify-between border-b border-line pb-2">
+      <span className="text-mute text-sm">{label}</span>
+      <span className="text-ink font-bold">{value}</span>
     </div>
   )
 }

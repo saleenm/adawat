@@ -16,8 +16,8 @@ export default async function KidsPage({ params }: Props) {
   const isRTL = locale === 'ar'
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="mb-3 text-3xl font-black text-white">{isRTL ? 'أوراق عمل مجانية للأطفال' : 'Free worksheets for kids'}</h1>
-      <p className="mb-8 max-w-2xl leading-relaxed text-gray-400">
+      <h1 className="mb-3 text-4xl font-extrabold text-ink">{isRTL ? 'أوراق عمل مجانية للأطفال' : 'Free worksheets for kids'}</h1>
+      <p className="mb-8 max-w-2xl leading-relaxed text-mute">
         {isRTL
           ? 'للمعلمات والمعلمين والأمهات. كل ورقة بمقاس A4، حمّلها واطبعها كما تشاء للروضة أو البيت.'
           : 'For teachers and parents. Every sheet is A4. Download it and print as many copies as you like for class or home.'}
@@ -32,7 +32,7 @@ export default async function KidsPage({ params }: Props) {
         <span className="rounded-xl bg-[#06302c] px-6 py-3 text-center font-black text-white">{isRTL ? 'ابدأ' : 'Start'}</span>
       </Link>
 
-      <h2 className="mb-5 text-xl font-black text-white">{isRTL ? 'أوراق جاهزة' : 'Ready to print'}</h2>
+      <h2 className="mb-5 text-xl font-black text-ink">{isRTL ? 'أوراق جاهزة' : 'Ready to print'}</h2>
       <ul className="mb-12 grid grid-cols-2 gap-4 md:grid-cols-3">
         {SHEETS.map((s) => (
           <li key={s.file}>

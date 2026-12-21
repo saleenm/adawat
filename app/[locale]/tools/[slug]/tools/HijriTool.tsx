@@ -70,9 +70,9 @@ export default function HijriTool({ locale }: { locale: string }) {
             onClick={() => { setMode(m.val); setResult(null) }}
             className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
             style={{
-              background: mode === m.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: mode === m.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-              color: mode === m.val ? 'white' : '#9ca3af',
+              background: mode === m.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: mode === m.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+              color: mode === m.val ? 'white' : '#4F5D55',
             }}
           >
             {m.label}
@@ -109,10 +109,10 @@ export default function HijriTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={convert}>{isRTL ? 'حوّل التاريخ' : 'Convert Date'}</button>
       {result && (
         <div className="result-box text-center">
-          <div className="text-gray-400 text-sm mb-2">
+          <div className="text-mute text-sm mb-2">
             {mode === 'toHijri' ? (isRTL ? 'التاريخ الهجري' : 'Hijri date') : (isRTL ? 'التاريخ الميلادي' : 'Gregorian date')}
           </div>
-          <div className="text-2xl font-black text-cyan-400">{result}</div>
+          <div className="text-2xl font-black text-brand">{result}</div>
         </div>
       )}
     </div>

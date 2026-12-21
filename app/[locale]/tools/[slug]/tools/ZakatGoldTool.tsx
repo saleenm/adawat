@@ -38,17 +38,17 @@ export default function ZakatGoldTool({ locale }: { locale: string }) {
           <label className="tool-label">{isRTL ? 'نوع المعدن' : 'Metal type'}</label>
           <div className="flex gap-2">
             {[
-              { val: 'gold' as const, label: isRTL ? '✨ ذهب' : '✨ Gold' },
-              { val: 'silver' as const, label: isRTL ? '🥈 فضة' : '🥈 Silver' },
+              { val: 'gold' as const, label: isRTL ? 'ذهب' : 'Gold' },
+              { val: 'silver' as const, label: isRTL ? 'فضة' : 'Silver' },
             ].map(t => (
               <button
                 key={t.val}
                 onClick={() => handleTypeChange(t.val)}
                 className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
                 style={{
-                  background: type === t.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: type === t.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: type === t.val ? 'white' : '#9ca3af',
+                  background: type === t.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: type === t.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: type === t.val ? 'white' : '#4F5D55',
                 }}
               >
                 {t.label}
@@ -67,7 +67,7 @@ export default function ZakatGoldTool({ locale }: { locale: string }) {
         <div>
           <label className="tool-label">{isRTL ? 'الوزن (جرام)' : 'Weight (grams)'}</label>
           <input className="tool-input" type="number" value={weight} onChange={e => setWeight(e.target.value)} placeholder={type === 'gold' ? '85' : '595'} />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-mute mt-1">
             {isRTL
               ? `النصاب: ${type === 'gold' ? NISAB_GOLD_G : NISAB_SILVER_G} جرام${type === 'gold' ? ' من الذهب الخالص' : ''}`
               : `Nisab: ${type === 'gold' ? NISAB_GOLD_G : NISAB_SILVER_G} grams${type === 'gold' ? ' of pure gold' : ''}`}
@@ -81,20 +81,20 @@ export default function ZakatGoldTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={calculate} disabled={!(parseFloat(weight) > 0 && parseFloat(pricePerGram) > 0)}>{isRTL ? 'احسب الزكاة' : 'Calculate Zakat'}</button>
       {result && (
         <div className="result-box space-y-3">
-          <div className="flex justify-between border-b border-cyan-900/20 pb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'القيمة الإجمالية' : 'Total value'}</span>
-            <span className="text-white font-bold">{result.value.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
+          <div className="flex justify-between border-b border-line pb-2">
+            <span className="text-mute text-sm">{isRTL ? 'القيمة الإجمالية' : 'Total value'}</span>
+            <span className="text-ink font-bold">{result.value.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
           </div>
-          <div className="flex justify-between border-b border-cyan-900/20 pb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'هل بلغ النصاب؟' : 'Above nisab?'}</span>
-            <span className={result.eligible ? 'text-green-400 font-bold' : 'text-red-400 font-bold'}>
+          <div className="flex justify-between border-b border-line pb-2">
+            <span className="text-mute text-sm">{isRTL ? 'هل بلغ النصاب؟' : 'Above nisab?'}</span>
+            <span className={result.eligible ? 'text-good font-bold' : 'text-bad font-bold'}>
               {result.eligible ? (isRTL ? 'نعم ✓' : 'Yes ✓') : (isRTL ? 'لا ✗' : 'No ✗')}
             </span>
           </div>
           {result.eligible && (
             <div className="text-center pt-2">
-              <div className="text-gray-400 text-sm mb-1">{isRTL ? 'مقدار الزكاة (2.5%)' : 'Zakat due (2.5%)'}</div>
-              <div className="text-3xl font-black text-cyan-400">{result.zakat.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
+              <div className="text-mute text-sm mb-1">{isRTL ? 'مقدار الزكاة (2.5%)' : 'Zakat due (2.5%)'}</div>
+              <div className="text-3xl font-black text-brand">{result.zakat.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
             </div>
           )}
         </div>

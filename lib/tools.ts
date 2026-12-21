@@ -93,3 +93,6 @@ export const getPopularTools = () => TOOLS.filter(t => t.popular)
 export const getToolBySlug = (slug: string) => TOOLS.find(t => t.slug === slug)
 export const getRelatedTools = (slug: string, category: string, limit = 4) =>
   TOOLS.filter(t => t.slug !== slug && t.category === category).slice(0, limit)
+
+/** Shown as keys on the home page calculator. */
+export const KEY_TOOLS = ['vat', 'zakat', 'gratuity', 'loan', 'percentage', 'currency', 'hijri', 'qr-code']

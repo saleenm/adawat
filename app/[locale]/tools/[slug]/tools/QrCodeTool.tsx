@@ -56,7 +56,7 @@ export default function QrCodeTool({ locale }: { locale: string }) {
               key={p.label}
               onClick={() => setText(p.value)}
               className="text-xs px-3 py-1.5 rounded-lg transition-all"
-              style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.15)', color: '#06b6d4' }}
+              style={{ background: 'rgba(14,107,69,0.08)', border: '1px solid rgba(14,107,69,0.15)', color: '#0E6B45' }}
             >
               {p.label}
             </button>

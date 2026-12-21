@@ -27,8 +27,8 @@ function rgbToHsl(r: number, g: number, b: number): { h: number; s: number; l: n
 
 export default function ColorTool({ locale }: { locale: string }) {
   const isRTL = locale === 'ar'
-  const [hex, setHex] = useState('#06b6d4')
-  const [pickerColor, setPickerColor] = useState('#06b6d4')
+  const [hex, setHex] = useState('#0E6B45')
+  const [pickerColor, setPickerColor] = useState('#0E6B45')
   const [result, setResult] = useState<{ rgb: { r: number; g: number; b: number }; hsl: { h: number; s: number; l: number } } | null>(null)
   const [copied, setCopied] = useState('')
 
@@ -65,11 +65,11 @@ export default function ColorTool({ locale }: { locale: string }) {
               value={pickerColor}
               onChange={e => handlePicker(e.target.value)}
               className="w-16 h-12 rounded-xl cursor-pointer border-0 bg-transparent"
-              style={{ border: '2px solid rgba(6,182,212,0.3)' }}
+              style={{ border: '2px solid rgba(14,107,69,0.3)' }}
             />
             <div
               className="w-12 h-12 rounded-xl border-2 flex-shrink-0"
-              style={{ background: hex, borderColor: 'rgba(6,182,212,0.3)' }}
+              style={{ background: hex, borderColor: 'rgba(14,107,69,0.3)' }}
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function ColorTool({ locale }: { locale: string }) {
             className="tool-input font-mono"
             value={hex}
             onChange={e => setHex(e.target.value)}
-            placeholder="#06b6d4"
+            placeholder="#0E6B45"
             maxLength={7}
             dir="ltr"
           />
@@ -94,13 +94,13 @@ export default function ColorTool({ locale }: { locale: string }) {
             { key: 'rgb', label: 'RGB', value: `rgb(${result.rgb.r}, ${result.rgb.g}, ${result.rgb.b})` },
             { key: 'hsl', label: 'HSL', value: `hsl(${result.hsl.h}, ${result.hsl.s}%, ${result.hsl.l}%)` },
           ].map(({ key, label, value }) => (
-            <div key={key} className="flex justify-between items-center border-b border-cyan-900/20 pb-2">
-              <span className="text-gray-400 text-sm font-bold">{label}</span>
+            <div key={key} className="flex justify-between items-center border-b border-line pb-2">
+              <span className="text-mute text-sm font-bold">{label}</span>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-cyan-400">{value}</span>
+                <span className="font-mono text-brand">{value}</span>
                 <button
                   className="text-xs px-2 py-0.5 rounded font-bold"
-                  style={{ background: 'rgba(6,182,212,0.1)', color: copied === key ? '#34d399' : '#06b6d4' }}
+                  style={{ background: 'rgba(14,107,69,0.1)', color: copied === key ? '#0E6B45' : '#0E6B45' }}
                   onClick={() => copy(value, key)}
                 >
                   {copied === key ? '✓' : (isRTL ? 'نسخ' : 'Copy')}

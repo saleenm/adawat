@@ -34,14 +34,14 @@ export default function HeartRateZonesTool({ locale }: { locale: string }) {
     <div className="space-y-5" dir={isRTL ? 'rtl' : 'ltr'}>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm text-gray-400 mb-1">{isRTL ? 'العمر' : 'Age'}</label>
+          <label className="block text-sm text-mute mb-1">{isRTL ? 'العمر' : 'Age'}</label>
           <input type="number" value={age} onChange={e => setAge(e.target.value)} placeholder="30"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="w-full bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
         </div>
         <div>
-          <label className="block text-sm text-gray-400 mb-1">{isRTL ? 'نبضات القلب أثناء الراحة' : 'Resting Heart Rate'}</label>
+          <label className="block text-sm text-mute mb-1">{isRTL ? 'نبضات القلب أثناء الراحة' : 'Resting Heart Rate'}</label>
           <input type="number" value={restHR} onChange={e => setRestHR(e.target.value)} placeholder="60"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="w-full bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
         </div>
       </div>
       <button onClick={calculate} className="btn-primary w-full py-3 rounded-xl font-bold">
@@ -50,12 +50,12 @@ export default function HeartRateZonesTool({ locale }: { locale: string }) {
       {zones.length > 0 && (
         <div className="space-y-2">
           {zones.map((z, i) => (
-            <div key={i} className="flex items-center justify-between px-4 py-3 rounded-xl" style={{ background: `rgba(6,182,212,${0.04 + i * 0.04})`, border: '1px solid rgba(6,182,212,0.15)' }}>
+            <div key={i} className="flex items-center justify-between px-4 py-3 rounded-xl" style={{ background: `rgba(14,107,69,${0.04 + i * 0.04})`, border: '1px solid rgba(14,107,69,0.15)' }}>
               <div>
-                <div className="font-bold text-white text-sm">{z.name}</div>
-                <div className="text-xs text-gray-400">{z.purpose}</div>
+                <div className="font-bold text-ink text-sm">{z.name}</div>
+                <div className="text-xs text-mute">{z.purpose}</div>
               </div>
-              <div className="text-cyan-400 font-black">{z.range} <span className="text-xs font-normal">{isRTL ? 'نبضة/د' : 'bpm'}</span></div>
+              <div className="text-brand font-black">{z.range} <span className="text-xs font-normal">{isRTL ? 'نبضة/د' : 'bpm'}</span></div>
             </div>
           ))}
         </div>

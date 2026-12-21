@@ -58,25 +58,25 @@ export default function HeadlineTool({ locale }: { locale: string }) {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'الكلمة المفتاحية أو الموضوع' : 'Keyword or Topic'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'الكلمة المفتاحية أو الموضوع' : 'Keyword or Topic'}</label>
         <input className="tool-input" value={keyword} onChange={e => setKeyword(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && generate()}
           placeholder={isAr ? 'مثال: تعلم البرمجة، خسارة الوزن، كسب المال...' : 'e.g. learn coding, weight loss, make money...'} />
       </div>
 
       <button className="btn-primary w-full" onClick={generate}>
-        {isAr ? '✨ أنشئ العناوين' : '✨ Generate Headlines'}
+        {isAr ? 'أنشئ العناوين' : 'Generate Headlines'}
       </button>
 
       {headlines.length > 0 && (
         <div className="space-y-2">
-          <p className="text-sm text-gray-400">{isAr ? `${headlines.length} عنوان جاهز — انقر لنسخ أي عنوان` : `${headlines.length} headlines ready — click to copy`}</p>
+          <p className="text-sm text-mute">{isAr ? `${headlines.length} عنوان جاهز — انقر لنسخ أي عنوان` : `${headlines.length} headlines ready — click to copy`}</p>
           {headlines.map((h, i) => (
             <button key={i} onClick={() => copy(h, i)}
-              className="w-full text-right p-4 rounded-xl transition-all text-sm text-gray-200 leading-snug flex items-center justify-between gap-3 group"
-              style={{ background: 'rgba(6,182,212,0.04)', border: `1px solid ${copied === i ? 'rgba(34,197,94,0.4)' : 'rgba(6,182,212,0.12)'}` }}>
+              className="w-full text-right p-4 rounded-xl transition-all text-sm text-ink leading-snug flex items-center justify-between gap-3 group"
+              style={{ background: 'rgba(14,107,69,0.04)', border: `1px solid ${copied === i ? 'rgba(14,107,69,0.4)' : 'rgba(14,107,69,0.12)'}` }}>
               <span className="flex-1 text-start">{h}</span>
-              <span className="text-xs flex-shrink-0 font-bold" style={{ color: copied === i ? '#4ade80' : '#06b6d4' }}>
+              <span className="text-xs flex-shrink-0 font-bold" style={{ color: copied === i ? '#0E6B45' : '#0E6B45' }}>
                 {copied === i ? '✓' : (isAr ? 'نسخ' : 'Copy')}
               </span>
             </button>

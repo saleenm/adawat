@@ -33,9 +33,9 @@ export default function VatTool({ locale }: { locale: string }) {
                 onClick={() => setVatRate(r)}
                 className="px-4 py-2 rounded-xl text-sm font-bold transition-all"
                 style={{
-                  background: vatRate === r ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: vatRate === r ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: vatRate === r ? 'white' : '#9ca3af',
+                  background: vatRate === r ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: vatRate === r ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: vatRate === r ? 'white' : '#4F5D55',
                 }}
               >
                 {r}%
@@ -67,9 +67,9 @@ export default function VatTool({ locale }: { locale: string }) {
                 onClick={() => setMode(m.val)}
                 className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
                 style={{
-                  background: mode === m.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: mode === m.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: mode === m.val ? 'white' : '#9ca3af',
+                  background: mode === m.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: mode === m.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: mode === m.val ? 'white' : '#4F5D55',
                 }}
               >
                 {m.label}
@@ -83,10 +83,10 @@ export default function VatTool({ locale }: { locale: string }) {
         <div className="result-box space-y-3">
           <Row label={isRTL ? 'السعر الأصلي' : 'Original price'} value={`${result.original.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} />
           <Row label={isRTL ? `مقدار الضريبة (${vatRate}%)` : `VAT amount (${vatRate}%)`} value={`${result.vatAmount.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} />
-          <div className="pt-2 border-t border-cyan-900/30">
+          <div className="pt-2 border-t border-line">
             <div className="text-center">
-              <div className="text-gray-400 text-sm mb-1">{isRTL ? 'الإجمالي شامل الضريبة' : 'Total including VAT'}</div>
-              <div className="text-3xl font-black text-cyan-400">{result.total.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
+              <div className="text-mute text-sm mb-1">{isRTL ? 'الإجمالي شامل الضريبة' : 'Total including VAT'}</div>
+              <div className="text-3xl font-black text-brand">{result.total.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
             </div>
           </div>
         </div>
@@ -98,8 +98,8 @@ export default function VatTool({ locale }: { locale: string }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between items-center">
-      <span className="text-gray-400 text-sm">{label}</span>
-      <span className="font-bold text-white">{value}</span>
+      <span className="text-mute text-sm">{label}</span>
+      <span className="font-bold text-ink">{value}</span>
     </div>
   )
 }

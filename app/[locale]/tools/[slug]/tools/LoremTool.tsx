@@ -46,9 +46,9 @@ export default function LoremTool({ locale }: { locale: string }) {
                 onClick={() => setLang(l.val)}
                 className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
                 style={{
-                  background: lang === l.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: lang === l.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: lang === l.val ? 'white' : '#9ca3af',
+                  background: lang === l.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: lang === l.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: lang === l.val ? 'white' : '#4F5D55',
                 }}
               >
                 {l.label}
@@ -68,9 +68,9 @@ export default function LoremTool({ locale }: { locale: string }) {
                 onClick={() => setType(t.val)}
                 className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
                 style={{
-                  background: type === t.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: type === t.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: type === t.val ? 'white' : '#9ca3af',
+                  background: type === t.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: type === t.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: type === t.val ? 'white' : '#4F5D55',
                 }}
               >
                 {t.label}
@@ -87,16 +87,16 @@ export default function LoremTool({ locale }: { locale: string }) {
       {result && (
         <div className="result-box">
           <div className="flex justify-between items-center mb-3">
-            <span className="text-gray-400 text-sm">{isRTL ? 'النص التجريبي' : 'Placeholder text'}</span>
+            <span className="text-mute text-sm">{isRTL ? 'النص التجريبي' : 'Placeholder text'}</span>
             <button
               className="text-xs px-3 py-1 rounded-lg font-bold"
-              style={{ background: 'rgba(6,182,212,0.1)', color: '#06b6d4', border: '1px solid rgba(6,182,212,0.2)' }}
+              style={{ background: 'rgba(14,107,69,0.1)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}
               onClick={copy}
             >
               {copied ? (isRTL ? '✓ تم!' : '✓ Done!') : (isRTL ? 'نسخ' : 'Copy')}
             </button>
           </div>
-          <p className="text-gray-300 text-sm leading-relaxed whitespace-pre-wrap" dir={lang === 'ar' ? 'rtl' : 'ltr'}>{result}</p>
+          <p className="text-ink text-sm leading-relaxed whitespace-pre-wrap" dir={lang === 'ar' ? 'rtl' : 'ltr'}>{result}</p>
         </div>
       )}
     </div>

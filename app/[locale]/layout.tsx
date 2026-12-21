@@ -31,7 +31,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         className="flex flex-col min-h-screen"
       >
         <Header locale={locale} />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <Footer locale={locale} />
       </div>
     </NextIntlClientProvider>

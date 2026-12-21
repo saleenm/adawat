@@ -48,20 +48,20 @@ export default function TaxBracketTool({ locale }: { locale: string }) {
         {(['us', 'uk'] as const).map(c => (
           <button key={c} onClick={() => { setCountry(c); setResult(null) }}
             className="px-4 py-2 rounded-xl text-sm font-bold transition-all"
-            style={{ background: country === c ? 'rgba(6,182,212,0.2)' : 'rgba(255,255,255,0.05)', border: `1px solid ${country === c ? 'rgba(6,182,212,0.4)' : 'rgba(255,255,255,0.1)'}`, color: country === c ? '#06b6d4' : '#94a3b8' }}>
+            style={{ background: country === c ? 'rgba(14,107,69,0.2)' : 'rgba(24,35,28,0.05)', border: `1px solid ${country === c ? 'rgba(14,107,69,0.4)' : 'rgba(24,35,28,0.1)'}`, color: country === c ? '#0E6B45' : '#4F5D55' }}>
             {c === 'us' ? '🇺🇸 US' : '🇬🇧 UK'}
           </button>
         ))}
       </div>
       <div>
-        <label className="block text-sm text-gray-400 mb-1">{isRTL ? 'الدخل السنوي' : 'Annual Income'}</label>
+        <label className="block text-sm text-mute mb-1">{isRTL ? 'الدخل السنوي' : 'Annual Income'}</label>
         <input type="number" value={income} onChange={e => setIncome(e.target.value)} placeholder="60000"
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+          className="w-full bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
       </div>
       <button onClick={calculate} className="btn-primary w-full py-3 rounded-xl font-bold">
         {isRTL ? 'احسب الضريبة' : 'Calculate Tax'}
       </button>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-mute">
         {country === 'us'
           ? (isRTL ? 'ضريبة الدخل الفيدرالية لعام 2026 لشخص أعزب، بعد الخصم القياسي 16,100 دولار. لا تشمل ضرائب الولايات.' : '2026 federal income tax for a single filer after the $16,100 standard deduction. State taxes are not included.')
           : (isRTL ? 'إنجلترا وويلز وأيرلندا الشمالية، بعد الإعفاء الشخصي. لا تشمل التأمين الوطني.' : 'England, Wales and Northern Ireland, after the personal allowance. National Insurance is not included.')}
@@ -73,9 +73,9 @@ export default function TaxBracketTool({ locale }: { locale: string }) {
             { label: isRTL ? 'النسبة الفعلية' : 'Effective Rate', value: `${result.effective.toFixed(1)}%` },
             { label: isRTL ? 'إجمالي الضريبة' : 'Total Tax', value: result.tax.toLocaleString('en', { maximumFractionDigits: 0 }) },
           ].map(item => (
-            <div key={item.label} className="rounded-xl p-4 text-center" style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)' }}>
-              <div className="text-xl font-black text-cyan-400">{item.value}</div>
-              <div className="text-xs text-gray-400 mt-1">{item.label}</div>
+            <div key={item.label} className="rounded-xl p-4 text-center" style={{ background: 'rgba(14,107,69,0.08)', border: '1px solid rgba(14,107,69,0.2)' }}>
+              <div className="text-xl font-black text-brand">{item.value}</div>
+              <div className="text-xs text-mute mt-1">{item.label}</div>
             </div>
           ))}
         </div>

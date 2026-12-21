@@ -54,7 +54,7 @@ export default function NameTracing({ locale }: { locale: string }) {
   const digits = (n: number) => (isRTL ? n.toLocaleString('ar-EG') : String(n))
 
   const pill = (active: boolean) =>
-    `rounded-xl border px-4 py-2 text-sm font-bold transition-colors ${active ? 'border-cyan-400 bg-cyan-500/20 text-white' : 'border-white/10 bg-white/5 text-gray-400 hover:text-white'}`
+    `rounded-xl border px-4 py-2 text-sm font-bold transition-colors ${active ? 'border-brand bg-brand/10 text-ink' : 'border-line bg-ink/5 text-mute hover:text-ink'}`
 
   return (
     <div className="grid gap-8 md:grid-cols-[300px_1fr]">

@@ -65,17 +65,17 @@ export default function StopwatchTool({ locale }: { locale: string }) {
     <div>
       <div className="flex gap-2 mb-5">
         {[
-          { val: 'stopwatch' as const, label: isRTL ? '⏱ ساعة إيقاف' : '⏱ Stopwatch' },
-          { val: 'timer' as const, label: isRTL ? '⏳ مؤقت' : '⏳ Timer' },
+          { val: 'stopwatch' as const, label: isRTL ? 'ساعة إيقاف' : 'Stopwatch' },
+          { val: 'timer' as const, label: isRTL ? 'مؤقت' : 'Timer' },
         ].map(m => (
           <button
             key={m.val}
             onClick={() => { setMode(m.val); reset() }}
             className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
             style={{
-              background: mode === m.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: mode === m.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-              color: mode === m.val ? 'white' : '#9ca3af',
+              background: mode === m.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: mode === m.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+              color: mode === m.val ? 'white' : '#4F5D55',
             }}
           >
             {m.label}
@@ -92,13 +92,13 @@ export default function StopwatchTool({ locale }: { locale: string }) {
 
       <div
         className="text-center py-8 mb-5 rounded-2xl"
-        style={{ background: 'rgba(6,182,212,0.04)', border: '1px solid rgba(6,182,212,0.12)' }}
+        style={{ background: 'rgba(14,107,69,0.04)', border: '1px solid rgba(14,107,69,0.12)' }}
       >
         <div
           className="text-6xl font-black tracking-wide"
           style={{
             fontFamily: 'monospace',
-            color: mode === 'timer' && timerTime < 10000 && timerTime > 0 ? '#f87171' : '#06b6d4'
+            color: mode === 'timer' && timerTime < 10000 && timerTime > 0 ? '#B3261E' : '#0E6B45'
           }}
         >
           {mode === 'stopwatch' ? format(time) : format(timerTime)}
@@ -126,11 +126,11 @@ export default function StopwatchTool({ locale }: { locale: string }) {
 
       {laps.length > 0 && (
         <div className="space-y-2">
-          <div className="text-gray-400 text-sm font-bold">{isRTL ? 'اللفات' : 'Laps'}</div>
+          <div className="text-mute text-sm font-bold">{isRTL ? 'اللفات' : 'Laps'}</div>
           {laps.map((lap, i) => (
-            <div key={i} className="flex justify-between px-3 py-2 rounded-lg" style={{ background: 'rgba(255,255,255,0.03)' }}>
-              <span className="text-gray-500 text-sm">{isRTL ? `لفة ${laps.length - i}` : `Lap ${i + 1}`}</span>
-              <span className="font-mono text-white">{format(lap)}</span>
+            <div key={i} className="flex justify-between px-3 py-2 rounded-lg" style={{ background: 'rgba(24,35,28,0.03)' }}>
+              <span className="text-mute text-sm">{isRTL ? `لفة ${laps.length - i}` : `Lap ${i + 1}`}</span>
+              <span className="font-mono text-ink">{format(lap)}</span>
             </div>
           )).reverse()}
         </div>

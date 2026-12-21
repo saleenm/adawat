@@ -2,25 +2,16 @@ import { SITE_URL } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import ToolCard from '@/components/ToolCard'
-import SearchBar from '@/components/SearchBar'
-import { TOOLS, CATEGORIES, getPopularTools, getToolsByCategory } from '@/lib/tools'
+import SmartCalculator from '@/components/SmartCalculator'
+import CategoryNav from '@/components/CategoryNav'
+import { CATEGORY_INFO } from '@/lib/categories'
+import { KEY_TOOLS, TOOLS, CATEGORIES, getPopularTools, getToolsByCategory } from '@/lib/tools'
 
 interface Props {
   params: Promise<{ locale: string }>
 }
 
 const BASE = SITE_URL
-
-const catLabels: Record<string, { ar: string; en: string; icon: string }> = {
-  finance:    { ar: 'المال والأعمال',   en: 'Finance & Business', icon: '💰' },
-  health:     { ar: 'الصحة واللياقة',  en: 'Health & Fitness',   icon: '🏥' },
-  islamic:    { ar: 'أدوات إسلامية',   en: 'Islamic Tools',      icon: '🕌' },
-  conversion: { ar: 'تحويل الوحدات',  en: 'Unit Conversion',    icon: '📏' },
-  text:       { ar: 'أدوات النصوص',    en: 'Text Tools',         icon: '📝' },
-  general:    { ar: 'أدوات عامة',      en: 'General Tools',      icon: '🔧' },
-  design:     { ar: 'التصميم',         en: 'Design',             icon: '🎨' },
-  math:       { ar: 'الرياضيات',       en: 'Math',               icon: '📊' },
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -117,227 +108,47 @@ export default async function HomePage({ params }: Props) {
     })),
   }
 
+  const lang = isRTL ? 'ar' : 'en'
   return (
-    <div className="relative">
+    <div className="mx-auto max-w-6xl px-4">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
 
-      {/* ===== HERO ===== */}
-      <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden hero-grid">
-
-        {/* Deep background orbs */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {/* Main top glow */}
-          <div
-            className="absolute animate-float"
-            style={{
-              top: '-15%', left: '50%', transform: 'translateX(-50%)',
-              width: 900, height: 900,
-              background: 'radial-gradient(circle, rgba(6,182,212,0.13) 0%, rgba(59,130,246,0.07) 40%, transparent 70%)',
-              borderRadius: '50%',
-              filter: 'blur(1px)',
-            }}
-          />
-          {/* Left blue orb */}
-          <div
-            className="absolute animate-float2"
-            style={{
-              top: '20%', left: '-5%',
-              width: 500, height: 500,
-              background: 'radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 65%)',
-              borderRadius: '50%',
-            }}
-          />
-          {/* Right purple orb */}
-          <div
-            className="absolute animate-float"
-            style={{
-              top: '30%', right: '-5%',
-              width: 400, height: 400,
-              background: 'radial-gradient(circle, rgba(139,92,246,0.09) 0%, transparent 65%)',
-              borderRadius: '50%',
-              animationDelay: '2s',
-            }}
-          />
-          {/* Bottom glow */}
-          <div
-            className="absolute"
-            style={{
-              bottom: '-10%', left: '30%',
-              width: 600, height: 300,
-              background: 'radial-gradient(ellipse, rgba(6,182,212,0.06) 0%, transparent 70%)',
-            }}
-          />
-          {/* Decorative spinning ring */}
-          <div
-            className="absolute opacity-10"
-            style={{
-              top: '10%', right: '10%',
-              width: 240, height: 240,
-              border: '1px solid rgba(6,182,212,0.5)',
-              borderRadius: '50%',
-              animation: 'spin-slow 20s linear infinite',
-            }}
-          />
-          <div
-            className="absolute opacity-6"
-            style={{
-              top: '13%', right: '13%',
-              width: 180, height: 180,
-              border: '1px solid rgba(139,92,246,0.4)',
-              borderRadius: '50%',
-              animation: 'spin-slow 15s linear infinite reverse',
-            }}
-          />
-        </div>
-
-        {/* Hero content */}
-        <div className="relative text-center px-4 max-w-4xl mx-auto">
-
-          {/* Badge */}
-          <div className="animate-badge flex justify-center mb-7">
-            <div
-              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-sm font-bold"
-              style={{
-                background: 'rgba(6,182,212,0.08)',
-                border: '1px solid rgba(6,182,212,0.22)',
-                color: '#22d3ee',
-                backdropFilter: 'blur(12px)',
-              }}
-            >
-              <span
-                className="w-2 h-2 rounded-full animate-pulse-glow"
-                style={{ background: '#06b6d4', boxShadow: '0 0 8px #06b6d4' }}
-              />
-              {isRTL ? `${TOOLS.length} أداة مجانية • بدون تسجيل` : `${TOOLS.length} Free Tools • No Sign-up`}
-            </div>
-          </div>
-
-          {/* Main title */}
-          <h1
-            className="animate-fade-up font-black mb-5 leading-none"
-            style={{ fontSize: 'clamp(4rem, 12vw, 8rem)' }}
-          >
-            <span className="gradient-text-shimmer">
-              {isRTL ? 'أدوات' : 'Adawat'}
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p
-            className="animate-fade-up-1 text-lg md:text-xl mb-10 mx-auto max-w-lg"
-            style={{ color: 'rgba(148,163,184,0.9)', lineHeight: 1.8 }}
-          >
-            {isRTL
-              ? 'حاسبات ومحولات ومولدات لمهامك اليومية، تعمل مباشرة في متصفحك'
-              : 'Calculators, converters and generators for your daily tasks, right in your browser'}
+      <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 pb-14 pt-8 md:pb-20 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
+        <div>
+          <h1 className="text-[clamp(2.4rem,7vw,4.4rem)] font-extrabold leading-[1.18]">{isRTL ? 'احسبها هنا مباشرة' : 'Work it out right here'}</h1>
+          <p className="mt-4 max-w-md text-lg leading-loose text-mute">
+            {isRTL ? `اكتب العملية كما تقولها، أو اختر من ${TOOLS.length} أداة مجانية تعمل في متصفحك بدون تسجيل.` : `Type a sum the way you say it, or pick one of ${TOOLS.length} free tools. No sign-up.`}
           </p>
-
-          {/* Stats row */}
-          <div className="animate-fade-up-2 flex items-center justify-center gap-6 md:gap-12 mb-10 flex-wrap">
-            {[
-              { val: `${TOOLS.length}`, label: isRTL ? 'أداة' : 'Tools', icon: '🔧' },
-              { val: '100%', label: isRTL ? 'مجاناً' : 'Free', icon: '✨' },
-              { val: '2', label: isRTL ? 'لغتان' : 'Languages', icon: '🌐' },
-              { val: '0', label: isRTL ? 'تسجيل' : 'Sign-up', icon: '🚀' },
-            ].map(({ val, label, icon }) => (
-              <div key={label} className="text-center">
-                <div className="text-2xl mb-1">{icon}</div>
-                <div
-                  className="text-2xl font-black"
-                  style={{ background: 'linear-gradient(135deg, #fff, #67e8f9)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
-                >
-                  {val}
-                </div>
-                <div className="text-xs mt-0.5" style={{ color: 'rgba(148,163,184,0.6)' }}>{label}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Search bar */}
-          <div className="animate-fade-up-3 w-full max-w-xl mx-auto mb-6">
-            <SearchBar locale={locale} />
-          </div>
-
-          {/* CTA buttons */}
-          <div className="animate-fade-up-3 flex flex-wrap items-center justify-center gap-3">
-            <a href="#popular" className="btn-primary text-base px-8 py-3.5">
-              {isRTL ? '🚀 ابدأ الآن' : '🚀 Get Started'}
-            </a>
-            <a href={`/${locale}/categories`} className="btn-secondary text-base px-8 py-3.5">
-              {isRTL ? 'تصفح التصنيفات' : 'Browse Categories'}
-            </a>
-          </div>
         </div>
-
-        {/* Bottom fade */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-          style={{ background: 'linear-gradient(to bottom, transparent, #02040f)' }}
-        />
+        <SmartCalculator locale={locale} />
       </section>
 
-      {/* ===== TOOLS SECTIONS ===== */}
-      <div className="max-w-7xl mx-auto px-4 pb-20">
+      <CategoryNav label={isRTL ? 'التصنيفات' : 'Categories'} items={CATEGORIES.map((c) => ({ id: c, name: CATEGORY_INFO[c][lang] }))} />
 
-        {/* Kids worksheets */}
-        <Link href={`/${locale}/kids`} className="mb-16 flex flex-col items-center gap-6 rounded-3xl bg-[#FFF4D6] p-7 text-center text-[#262640] transition-transform hover:-translate-y-0.5 sm:flex-row sm:text-start">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/kids/owl.webp" alt="" width={94} height={130} className="h-32 w-auto" />
-          <span className="flex-1">
-            <span className="mb-1 block text-2xl font-black">{isRTL ? 'أوراق عمل مجانية للأطفال' : 'Free worksheets for kids'}</span>
-            <span className="block leading-relaxed">{isRTL ? 'اصنع ورقة تتبّع بأي اسم، أو حمّل أوراق صِل النقاط ولوّن حسب الرقم واطبعها.' : 'Make a tracing sheet with any name, or print connect-the-dots and color-by-number pages.'}</span>
-          </span>
-          <span className="rounded-xl bg-[#FF6B5B] px-7 py-3 font-black text-white">{isRTL ? 'افتح الأوراق' : 'Open worksheets'}</span>
-        </Link>
-
-        {/* Popular */}
-        <section id="popular" className="mb-16 scroll-mt-20">
-          <div className="flex items-center gap-3 mb-7">
-            <div className="section-bar" />
-            <h2 className="text-xl font-black text-white">{isRTL ? '⚡ أدوات مختارة' : '⚡ Featured tools'}</h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {popular.map(tool => (
-              <ToolCard key={tool.slug} tool={tool} locale={locale} />
-            ))}
-          </div>
-        </section>
-
-        {/* Divider */}
-        <div
-          className="mb-16 h-px"
-          style={{ background: 'linear-gradient(to right, transparent, rgba(6,182,212,0.2), transparent)' }}
-        />
-
-        {/* All Categories */}
-        {CATEGORIES.map(cat => {
-          const tools = getToolsByCategory(cat)
-          if (!tools.length) return null
-          const label = catLabels[cat]
-          return (
-            <section key={cat} className="mb-14">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="section-bar" />
-                <span className="text-xl">{label.icon}</span>
-                <h2 className="text-lg font-black text-white">{isRTL ? label.ar : label.en}</h2>
-                <span
-                  className="text-xs font-bold px-2 py-0.5 rounded-full"
-                  style={{ background: 'rgba(6,182,212,0.08)', color: 'rgba(6,182,212,0.7)', border: '1px solid rgba(6,182,212,0.15)' }}
-                >
-                  {tools.length}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {tools.map(tool => (
-                  <ToolCard key={tool.slug} tool={tool} locale={locale} />
-                ))}
-              </div>
-            </section>
-          )
-        })}
-      </div>
+      {CATEGORIES.map((cat, i) => (
+        <div key={cat}>
+          <section id={cat} className="scroll-mt-32 pt-12">
+            <h2 className="px-3 text-2xl font-extrabold md:text-3xl">{CATEGORY_INFO[cat][lang]}</h2>
+            <p className="mb-4 mt-1 px-3 text-mute">{CATEGORY_INFO[cat].desc[lang]}</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3">
+              {getToolsByCategory(cat).map((tool) => <ToolCard key={tool.slug} tool={tool} locale={locale} shared={!KEY_TOOLS.includes(tool.slug)} />)}
+            </div>
+          </section>
+          {i === 1 && (
+            <Link href={`/${locale}/kids`} className="mt-14 flex flex-col items-center gap-6 rounded-3xl bg-[#FFE9A8] p-7 text-center text-[#262640] sm:flex-row sm:text-start">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/kids/owl.webp" alt="" width={94} height={130} className="h-32 w-auto" />
+              <span className="flex-1">
+                <span className="mb-1 block text-2xl font-extrabold">{isRTL ? 'أوراق عمل مجانية للأطفال' : 'Free worksheets for kids'}</span>
+                <span className="block leading-relaxed">{isRTL ? 'اصنع ورقة تتبّع بأي اسم، أو حمّل أوراق صِل النقاط ولوّن حسب الرقم واطبعها.' : 'Make a tracing sheet with any name, or print connect-the-dots and color-by-number pages.'}</span>
+              </span>
+              <span className="rounded-xl bg-[#262640] px-7 py-3 font-bold text-white">{isRTL ? 'افتح الأوراق' : 'Open worksheets'}</span>
+            </Link>
+          )}
+        </div>
+      ))}
     </div>
   )
 }

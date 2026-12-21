@@ -69,7 +69,7 @@ export default function CurrencyTool({ locale }: { locale: string }) {
           <button
             onClick={swap}
             className="mb-0 px-3 py-3 rounded-xl transition-all"
-            style={{ background: 'rgba(6,182,212,0.1)', border: '1px solid rgba(6,182,212,0.2)', color: '#06b6d4' }}
+            style={{ background: 'rgba(14,107,69,0.1)', border: '1px solid rgba(14,107,69,0.2)', color: '#0E6B45' }}
           >
             ⇌
           </button>
@@ -84,7 +84,7 @@ export default function CurrencyTool({ locale }: { locale: string }) {
         </div>
       </div>
       <button className="btn-primary w-full mb-5" onClick={convert}>{isRTL ? 'حوّل' : 'Convert'}</button>
-      <p className="text-xs text-gray-500 mb-4">
+      <p className="text-xs text-mute mb-4">
         {live
           ? <>{isRTL ? 'آخر تحديث للأسعار: ' : 'Rates updated: '}{new Date(live.updated).toLocaleDateString(isRTL ? 'ar-SA-u-ca-gregory' : 'en-GB')} · <a className="underline" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></>
           : loading ? (isRTL ? 'جاري تحميل أسعار اليوم…' : 'Loading today’s rates…')
@@ -92,10 +92,10 @@ export default function CurrencyTool({ locale }: { locale: string }) {
       </p>
       {result !== null && (
         <div className="result-box text-center">
-          <div className="text-gray-400 text-sm mb-2">
+          <div className="text-mute text-sm mb-2">
             {amount} {RATES[from].symbol} {from} =
           </div>
-          <div className="text-3xl font-black text-cyan-400">
+          <div className="text-3xl font-black text-brand">
             {result.toFixed(4)} {RATES[to].symbol} {to}
           </div>
         </div>

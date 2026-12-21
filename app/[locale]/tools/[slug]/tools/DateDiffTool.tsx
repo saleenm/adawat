@@ -48,20 +48,20 @@ export default function DateDiffTool({ locale }: { locale: string }) {
               { val: result.months, label: isRTL ? 'شهر' : 'Months' },
               { val: result.days, label: isRTL ? 'يوم' : 'Days' },
             ].map(({ val, label }) => (
-              <div key={label} className="text-center p-3 rounded-xl" style={{ background: 'rgba(6,182,212,0.08)' }}>
-                <div className="text-2xl font-black text-cyan-400">{val}</div>
-                <div className="text-gray-400 text-xs">{label}</div>
+              <div key={label} className="text-center p-3 rounded-xl" style={{ background: 'rgba(14,107,69,0.08)' }}>
+                <div className="text-2xl font-black text-brand">{val}</div>
+                <div className="text-mute text-xs">{label}</div>
               </div>
             ))}
           </div>
           <div className="space-y-2 text-sm">
-            <div className="flex justify-between border-b border-cyan-900/20 pb-2">
-              <span className="text-gray-400">{isRTL ? 'إجمالي الأيام' : 'Total days'}</span>
-              <span className="text-white font-bold">{result.totalDays.toLocaleString()}</span>
+            <div className="flex justify-between border-b border-line pb-2">
+              <span className="text-mute">{isRTL ? 'إجمالي الأيام' : 'Total days'}</span>
+              <span className="text-ink font-bold">{result.totalDays.toLocaleString()}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">{isRTL ? 'إجمالي الساعات' : 'Total hours'}</span>
-              <span className="text-white font-bold">{result.hours.toLocaleString()}</span>
+              <span className="text-mute">{isRTL ? 'إجمالي الساعات' : 'Total hours'}</span>
+              <span className="text-ink font-bold">{result.hours.toLocaleString()}</span>
             </div>
           </div>
         </div>

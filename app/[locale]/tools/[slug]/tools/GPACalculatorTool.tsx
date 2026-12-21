@@ -41,7 +41,7 @@ export default function GPACalculatorTool({ locale }: { locale: string }) {
         {(['4', '5'] as const).map(s => (
           <button key={s} onClick={() => setScale(s)}
             className="px-4 py-2 rounded-xl text-sm font-bold transition-all"
-            style={{ background: scale === s ? 'rgba(6,182,212,0.2)' : 'rgba(255,255,255,0.05)', border: `1px solid ${scale === s ? 'rgba(6,182,212,0.4)' : 'rgba(255,255,255,0.1)'}`, color: scale === s ? '#06b6d4' : '#94a3b8' }}>
+            style={{ background: scale === s ? 'rgba(14,107,69,0.2)' : 'rgba(24,35,28,0.05)', border: `1px solid ${scale === s ? 'rgba(14,107,69,0.4)' : 'rgba(24,35,28,0.1)'}`, color: scale === s ? '#0E6B45' : '#4F5D55' }}>
             {isRTL ? `نظام ${s} نقاط` : `${s}-point scale`}
           </button>
         ))}
@@ -50,28 +50,28 @@ export default function GPACalculatorTool({ locale }: { locale: string }) {
         {courses.map((c, i) => (
           <div key={i} className="grid grid-cols-5 gap-2">
             <input value={c.name} onChange={e => updateCourse(i, 'name', e.target.value)}
-              placeholder={isRTL ? 'المادة' : 'Course'} className="col-span-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-cyan-500/50" />
+              placeholder={isRTL ? 'المادة' : 'Course'} className="col-span-2 bg-ink/5 border border-line rounded-xl px-3 py-2 text-ink text-sm outline-none focus:border-brand" />
             <select value={c.grade} onChange={e => updateCourse(i, 'grade', e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-xl px-2 py-2 text-white text-sm outline-none focus:border-cyan-500/50">
+              className="bg-ink/5 border border-line rounded-xl px-2 py-2 text-ink text-sm outline-none focus:border-brand">
               <option value="">{isRTL ? 'التقدير' : 'Grade'}</option>
               {grades.map(g => <option key={g} value={g}>{g}</option>)}
             </select>
             <input value={c.hours} onChange={e => updateCourse(i, 'hours', e.target.value)}
-              type="number" placeholder={isRTL ? 'ساعات' : 'Hours'} className="col-span-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-cyan-500/50" />
+              type="number" placeholder={isRTL ? 'ساعات' : 'Hours'} className="col-span-2 bg-ink/5 border border-line rounded-xl px-3 py-2 text-ink text-sm outline-none focus:border-brand" />
           </div>
         ))}
       </div>
-      <button onClick={addCourse} className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+      <button onClick={addCourse} className="text-sm text-brand hover:text-brand transition-colors">
         + {isRTL ? 'إضافة مادة' : 'Add Course'}
       </button>
       <button onClick={calculate} className="btn-primary w-full py-3 rounded-xl font-bold">
         {isRTL ? 'احسب المعدل' : 'Calculate GPA'}
       </button>
       {gpa !== null && (
-        <div className="rounded-xl p-5 text-center" style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)' }}>
-          <div className="text-sm text-gray-400 mb-1">{isRTL ? 'معدلك التراكمي' : 'Your GPA'}</div>
-          <div className="text-5xl font-black text-cyan-400">{gpa.toFixed(2)}</div>
-          <div className="text-sm text-gray-400 mt-1">{isRTL ? `من ${scale} نقاط` : `out of ${scale}`}</div>
+        <div className="rounded-xl p-5 text-center" style={{ background: 'rgba(14,107,69,0.08)', border: '1px solid rgba(14,107,69,0.2)' }}>
+          <div className="text-sm text-mute mb-1">{isRTL ? 'معدلك التراكمي' : 'Your GPA'}</div>
+          <div className="text-5xl font-black text-brand">{gpa.toFixed(2)}</div>
+          <div className="text-sm text-mute mt-1">{isRTL ? `من ${scale} نقاط` : `out of ${scale}`}</div>
         </div>
       )}
     </div>

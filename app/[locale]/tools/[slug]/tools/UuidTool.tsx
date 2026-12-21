@@ -31,7 +31,7 @@ export default function UuidTool({ locale }: { locale: string }) {
         <div>
           <label className="tool-label">{isRTL ? `عدد المعرّفات: ${count}` : `Count: ${count}`}</label>
           <input type="range" min={1} max={10} value={count} onChange={e => setCount(parseInt(e.target.value))} />
-          <div className="flex justify-between text-xs text-gray-600 mt-1">
+          <div className="flex justify-between text-xs text-mute mt-1">
             <span>1</span><span>10</span>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function UuidTool({ locale }: { locale: string }) {
             <div className="flex justify-end mb-2">
               <button
                 className="text-xs px-3 py-1 rounded-lg font-bold"
-                style={{ background: 'rgba(6,182,212,0.1)', color: '#06b6d4', border: '1px solid rgba(6,182,212,0.2)' }}
+                style={{ background: 'rgba(14,107,69,0.1)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}
                 onClick={() => copy(uuids.join('\n'), 'all')}
               >
                 {copied === 'all' ? '✓' : (isRTL ? 'نسخ الكل' : 'Copy all')}
@@ -54,12 +54,12 @@ export default function UuidTool({ locale }: { locale: string }) {
             <div
               key={i}
               className="flex items-center justify-between p-3 rounded-xl"
-              style={{ background: 'rgba(6,182,212,0.05)', border: '1px solid rgba(6,182,212,0.12)' }}
+              style={{ background: 'rgba(14,107,69,0.05)', border: '1px solid rgba(14,107,69,0.12)' }}
             >
-              <code className="text-cyan-400 text-sm font-mono flex-1">{uuid}</code>
+              <code className="text-brand text-sm font-mono flex-1">{uuid}</code>
               <button
                 className="ms-3 text-xs px-2 py-1 rounded font-bold flex-shrink-0"
-                style={{ background: 'rgba(6,182,212,0.1)', color: copied === i ? '#34d399' : '#06b6d4' }}
+                style={{ background: 'rgba(14,107,69,0.1)', color: copied === i ? '#0E6B45' : '#0E6B45' }}
                 onClick={() => copy(uuid, i)}
               >
                 {copied === i ? '✓' : (isRTL ? 'نسخ' : 'Copy')}

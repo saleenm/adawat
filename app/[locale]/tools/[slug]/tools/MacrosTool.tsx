@@ -46,8 +46,8 @@ export default function MacrosTool({ locale }: { locale: string }) {
         {(['male','female'] as const).map(g => (
           <button key={g} onClick={() => setGender(g)}
             className="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all"
-            style={{ background: gender === g ? 'linear-gradient(135deg,#06b6d4,#3b82f6)' : 'rgba(255,255,255,0.04)', color: gender === g ? '#fff' : '#6b7280', border: `1px solid ${gender === g ? 'transparent' : 'rgba(255,255,255,0.08)'}` }}>
-            {g === 'male' ? (isAr ? '👨 ذكر' : '👨 Male') : (isAr ? '👩 أنثى' : '👩 Female')}
+            style={{ background: gender === g ? '#0E6B45' : 'rgba(24,35,28,0.04)', color: gender === g ? '#fff' : '#4F5D55', border: `1px solid ${gender === g ? 'transparent' : 'rgba(24,35,28,0.08)'}` }}>
+            {g === 'male' ? (isAr ? 'ذكر' : 'Male') : (isAr ? 'أنثى' : 'Female')}
           </button>
         ))}
       </div>
@@ -59,26 +59,26 @@ export default function MacrosTool({ locale }: { locale: string }) {
           { label: isAr ? 'الطول (سم)' : 'Height (cm)', val: height, set: setHeight, ph: '175' },
         ].map(({ label, val, set, ph }) => (
           <div key={label}>
-            <label className="block text-xs text-gray-400 mb-1.5">{label}</label>
+            <label className="block text-xs text-mute mb-1.5">{label}</label>
             <input className="tool-input" type="number" value={val} onChange={e => set(e.target.value)} placeholder={ph} />
           </div>
         ))}
       </div>
 
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'مستوى النشاط' : 'Activity Level'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'مستوى النشاط' : 'Activity Level'}</label>
         <select className="tool-input" value={activity} onChange={e => setActivity(e.target.value)}>
           {activities.map(a => <option key={a.val} value={a.val}>{isAr ? a.ar : a.en}</option>)}
         </select>
       </div>
 
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'هدفك' : 'Your Goal'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'هدفك' : 'Your Goal'}</label>
         <div className="flex gap-2">
           {Object.entries(goalMap).map(([k, v]) => (
             <button key={k} onClick={() => setGoal(k)}
               className="flex-1 py-2 rounded-xl text-xs font-bold transition-all"
-              style={{ background: goal === k ? 'linear-gradient(135deg,#06b6d4,#3b82f6)' : 'rgba(255,255,255,0.04)', color: goal === k ? '#fff' : '#6b7280', border: `1px solid ${goal === k ? 'transparent' : 'rgba(255,255,255,0.08)'}` }}>
+              style={{ background: goal === k ? '#0E6B45' : 'rgba(24,35,28,0.04)', color: goal === k ? '#fff' : '#4F5D55', border: `1px solid ${goal === k ? 'transparent' : 'rgba(24,35,28,0.08)'}` }}>
               {isAr ? v.label.ar : v.label.en}
             </button>
           ))}
@@ -90,18 +90,18 @@ export default function MacrosTool({ locale }: { locale: string }) {
       {result && (
         <div className="result-box">
           <div className="text-center mb-4">
-            <p className="text-xs text-gray-500 mb-1">{isAr ? 'السعرات اليومية' : 'Daily Calories'}</p>
-            <p className="text-4xl font-black text-cyan-400">{result.calories.toLocaleString()}</p>
-            <p className="text-xs text-gray-500">{isAr ? 'سعرة حرارية' : 'kcal'}</p>
+            <p className="text-xs text-mute mb-1">{isAr ? 'السعرات اليومية' : 'Daily Calories'}</p>
+            <p className="text-4xl font-black text-brand">{result.calories.toLocaleString()}</p>
+            <p className="text-xs text-mute">{isAr ? 'سعرة حرارية' : 'kcal'}</p>
           </div>
           <div className="grid grid-cols-3 gap-3 text-center">
             {[
               { label: isAr ? 'بروتين' : 'Protein', val: result.protein, unit: 'g', color: '#f97316' },
-              { label: isAr ? 'كربوهيدرات' : 'Carbs',   val: result.carbs,   unit: 'g', color: '#3b82f6' },
+              { label: isAr ? 'كربوهيدرات' : 'Carbs',   val: result.carbs,   unit: 'g', color: '#0E6B45' },
               { label: isAr ? 'دهون' : 'Fat',       val: result.fat,     unit: 'g', color: '#eab308' },
             ].map(({ label, val, unit, color }) => (
-              <div key={label} className="p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <p className="text-xs text-gray-500 mb-1">{label}</p>
+              <div key={label} className="p-3 rounded-xl" style={{ background: 'rgba(24,35,28,0.03)', border: '1px solid rgba(24,35,28,0.06)' }}>
+                <p className="text-xs text-mute mb-1">{label}</p>
                 <p className="text-xl font-black" style={{ color }}>{val}{unit}</p>
               </div>
             ))}

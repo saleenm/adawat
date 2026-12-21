@@ -45,9 +45,9 @@ export default function CaloriesTool({ locale }: { locale: string }) {
                 onClick={() => setGender(g.val)}
                 className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
                 style={{
-                  background: gender === g.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: gender === g.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: gender === g.val ? 'white' : '#9ca3af',
+                  background: gender === g.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: gender === g.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: gender === g.val ? 'white' : '#4F5D55',
                 }}
               >
                 {g.label}
@@ -79,26 +79,26 @@ export default function CaloriesTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={calculate}>{isRTL ? 'احسب السعرات' : 'Calculate Calories'}</button>
       {result && (
         <div className="result-box space-y-4">
-          <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(6,182,212,0.08)' }}>
-            <div className="text-gray-400 text-xs mb-1">{isRTL ? 'معدل الأيض الأساسي (BMR)' : 'Basal Metabolic Rate (BMR)'}</div>
-            <div className="text-2xl font-black text-white">{Math.round(result.bmr)} {isRTL ? 'سعرة/يوم' : 'kcal/day'}</div>
+          <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(14,107,69,0.08)' }}>
+            <div className="text-mute text-xs mb-1">{isRTL ? 'معدل الأيض الأساسي (BMR)' : 'Basal Metabolic Rate (BMR)'}</div>
+            <div className="text-2xl font-black text-ink">{Math.round(result.bmr)} {isRTL ? 'سعرة/يوم' : 'kcal/day'}</div>
           </div>
-          <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)' }}>
-            <div className="text-gray-400 text-xs mb-1">{isRTL ? 'إجمالي استهلاك الطاقة اليومي (TDEE)' : 'Total Daily Energy Expenditure (TDEE)'}</div>
-            <div className="text-3xl font-black text-cyan-400">{Math.round(result.tdee)} {isRTL ? 'سعرة/يوم' : 'kcal/day'}</div>
+          <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(14,107,69,0.08)', border: '1px solid rgba(14,107,69,0.2)' }}>
+            <div className="text-mute text-xs mb-1">{isRTL ? 'إجمالي استهلاك الطاقة اليومي (TDEE)' : 'Total Daily Energy Expenditure (TDEE)'}</div>
+            <div className="text-3xl font-black text-brand">{Math.round(result.tdee)} {isRTL ? 'سعرة/يوم' : 'kcal/day'}</div>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center text-xs">
             <div className="p-2 rounded-xl" style={{ background: 'rgba(248,113,113,0.1)', border: '1px solid rgba(248,113,113,0.2)' }}>
-              <div className="text-red-400 font-bold">{Math.round(result.tdee - 500)}</div>
-              <div className="text-gray-500">{isRTL ? 'إنقاص الوزن' : 'Weight loss'}</div>
+              <div className="text-bad font-bold">{Math.round(result.tdee - 500)}</div>
+              <div className="text-mute">{isRTL ? 'إنقاص الوزن' : 'Weight loss'}</div>
             </div>
-            <div className="p-2 rounded-xl" style={{ background: 'rgba(6,182,212,0.1)', border: '1px solid rgba(6,182,212,0.2)' }}>
-              <div className="text-cyan-400 font-bold">{Math.round(result.tdee)}</div>
-              <div className="text-gray-500">{isRTL ? 'الحفاظ' : 'Maintain'}</div>
+            <div className="p-2 rounded-xl" style={{ background: 'rgba(14,107,69,0.1)', border: '1px solid rgba(14,107,69,0.2)' }}>
+              <div className="text-brand font-bold">{Math.round(result.tdee)}</div>
+              <div className="text-mute">{isRTL ? 'الحفاظ' : 'Maintain'}</div>
             </div>
-            <div className="p-2 rounded-xl" style={{ background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.2)' }}>
-              <div className="text-green-400 font-bold">{Math.round(result.tdee + 500)}</div>
-              <div className="text-gray-500">{isRTL ? 'زيادة الوزن' : 'Weight gain'}</div>
+            <div className="p-2 rounded-xl" style={{ background: 'rgba(14,107,69,0.1)', border: '1px solid rgba(14,107,69,0.2)' }}>
+              <div className="text-good font-bold">{Math.round(result.tdee + 500)}</div>
+              <div className="text-mute">{isRTL ? 'زيادة الوزن' : 'Weight gain'}</div>
             </div>
           </div>
         </div>

@@ -22,17 +22,17 @@ export default async function NameTracingPage({ params }: Props) {
     : ['Type the name. Arabic vowel marks work too.', 'Choose the number of lines and how light the letters are.', 'Press Print, or choose “Save as PDF” in the print window.']
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <nav className="mb-6 text-sm text-gray-500">
-        <Link href={`/${locale}/kids`} className="hover:text-cyan-400">{isRTL ? 'أوراق الأطفال' : 'Kids worksheets'}</Link>
+      <nav className="mb-6 text-sm text-mute">
+        <Link href={`/${locale}/kids`} className="hover:text-brand">{isRTL ? 'أوراق الأطفال' : 'Kids worksheets'}</Link>
       </nav>
-      <h1 className="mb-3 text-3xl font-black text-white">{isRTL ? 'ورقة تتبّع الاسم' : 'Name tracing sheet'}</h1>
-      <p className="mb-8 max-w-2xl leading-relaxed text-gray-400">
+      <h1 className="mb-3 text-3xl font-black text-ink">{isRTL ? 'ورقة تتبّع الاسم' : 'Name tracing sheet'}</h1>
+      <p className="mb-8 max-w-2xl leading-relaxed text-mute">
         {isRTL ? 'يتعلّم الأطفال كتابة أسمائهم بالمرور على الحروف، ثم بالكتابة وحدهم في آخر الورقة.' : 'Children learn to write their name by tracing it, then by writing it alone at the bottom of the sheet.'}
       </p>
       <NameTracing locale={locale} />
       <section className="my-12">
-        <h2 className="mb-3 text-xl font-black text-white">{isRTL ? 'الطريقة' : 'How to use it'}</h2>
-        <ol className="list-decimal space-y-2 ps-5 text-gray-300">{steps.map((s) => <li key={s}>{s}</li>)}</ol>
+        <h2 className="mb-3 text-xl font-black text-ink">{isRTL ? 'الطريقة' : 'How to use it'}</h2>
+        <ol className="list-decimal space-y-2 ps-5 text-ink">{steps.map((s) => <li key={s}>{s}</li>)}</ol>
       </section>
       <BustanBox locale={locale} />
     </div>

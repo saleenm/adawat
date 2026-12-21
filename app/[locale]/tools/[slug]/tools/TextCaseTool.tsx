@@ -45,7 +45,7 @@ export default function TextCaseTool({ locale }: { locale: string }) {
             key={b.key}
             onClick={() => convert(b.key)}
             className="py-2 px-3 rounded-xl text-sm font-bold transition-all"
-            style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)', color: '#06b6d4' }}
+            style={{ background: 'rgba(14,107,69,0.08)', border: '1px solid rgba(14,107,69,0.2)', color: '#0E6B45' }}
           >
             {b.label}
           </button>
@@ -54,16 +54,16 @@ export default function TextCaseTool({ locale }: { locale: string }) {
       {result && (
         <div className="result-box">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'النتيجة' : 'Result'}</span>
+            <span className="text-mute text-sm">{isRTL ? 'النتيجة' : 'Result'}</span>
             <button
               className="text-xs px-3 py-1 rounded-lg font-bold"
-              style={{ background: 'rgba(6,182,212,0.1)', color: '#06b6d4', border: '1px solid rgba(6,182,212,0.2)' }}
+              style={{ background: 'rgba(14,107,69,0.1)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}
               onClick={copy}
             >
               {copied ? (isRTL ? '✓ تم!' : '✓ Done!') : (isRTL ? 'نسخ' : 'Copy')}
             </button>
           </div>
-          <p className="text-white font-mono whitespace-pre-wrap break-all">{result}</p>
+          <p className="text-ink font-mono whitespace-pre-wrap break-all">{result}</p>
         </div>
       )}
     </div>

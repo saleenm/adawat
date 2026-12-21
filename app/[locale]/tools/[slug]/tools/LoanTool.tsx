@@ -42,12 +42,12 @@ export default function LoanTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={calculate}>{isRTL ? 'احسب الأقساط' : 'Calculate Payments'}</button>
       {result && (
         <div className="result-box space-y-3">
-          <div className="text-center mb-4 p-4 rounded-xl" style={{ background: 'rgba(6,182,212,0.1)' }}>
-            <div className="text-gray-400 text-sm mb-1">{isRTL ? 'القسط الشهري' : 'Monthly payment'}</div>
-            <div className="text-3xl font-black text-cyan-400">{result.monthly.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
+          <div className="text-center mb-4 p-4 rounded-xl" style={{ background: 'rgba(14,107,69,0.1)' }}>
+            <div className="text-mute text-sm mb-1">{isRTL ? 'القسط الشهري' : 'Monthly payment'}</div>
+            <div className="text-3xl font-black text-brand">{result.monthly.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
           </div>
           <Row label={isRTL ? 'إجمالي المبلغ المدفوع' : 'Total amount paid'} value={`${result.total.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} />
-          <Row label={isRTL ? 'إجمالي الفائدة' : 'Total interest'} value={`${result.interest.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} color="#f87171" />
+          <Row label={isRTL ? 'إجمالي الفائدة' : 'Total interest'} value={`${result.interest.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} color="#B3261E" />
         </div>
       )}
     </div>
@@ -56,9 +56,9 @@ export default function LoanTool({ locale }: { locale: string }) {
 
 function Row({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="flex justify-between items-center border-b border-cyan-900/20 pb-2">
-      <span className="text-gray-400 text-sm">{label}</span>
-      <span className="font-bold" style={{ color: color || 'white' }}>{value}</span>
+    <div className="flex justify-between items-center border-b border-line pb-2">
+      <span className="text-mute text-sm">{label}</span>
+      <span className="font-bold" style={{ color: color || '#18231C' }}>{value}</span>
     </div>
   )
 }

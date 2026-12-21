@@ -45,10 +45,10 @@ export default function WordCountTool({ locale }: { locale: string }) {
           <div
             key={label}
             className="p-3 rounded-xl text-center"
-            style={{ background: 'rgba(6,182,212,0.06)', border: '1px solid rgba(6,182,212,0.15)' }}
+            style={{ background: 'rgba(14,107,69,0.06)', border: '1px solid rgba(14,107,69,0.15)' }}
           >
-            <div className="text-2xl font-black text-cyan-400">{value}</div>
-            <div className="text-gray-500 text-xs mt-1">{label}</div>
+            <div className="text-2xl font-black text-brand">{value}</div>
+            <div className="text-mute text-xs mt-1">{label}</div>
           </div>
         ))}
       </div>

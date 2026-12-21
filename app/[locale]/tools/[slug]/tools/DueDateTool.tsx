@@ -36,35 +36,35 @@ export default function DueDateTool({ locale }: { locale: string }) {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'تاريخ أول يوم من آخر دورة شهرية' : 'First Day of Last Menstrual Period (LMP)'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'تاريخ أول يوم من آخر دورة شهرية' : 'First Day of Last Menstrual Period (LMP)'}</label>
         <input className="tool-input" type="date" value={lmp} onChange={e => setLmp(e.target.value)}
           max={new Date().toISOString().split('T')[0]} />
       </div>
 
       <button className="btn-primary w-full" onClick={calculate}>
-        {isAr ? '🤰 احسبي موعد الولادة' : '🤰 Calculate Due Date'}
+        {isAr ? 'احسبي موعد الولادة' : 'Calculate Due Date'}
       </button>
 
       {result && (
         <div className="result-box space-y-4">
           <div className="text-center">
-            <p className="text-xs text-gray-500 mb-1">{isAr ? 'موعد الولادة المتوقع' : 'Expected Due Date'}</p>
-            <p className="text-2xl font-black text-cyan-400">{result.dueDate}</p>
-            <p className="text-sm text-gray-400 mt-1">{isAr ? `بعد ${result.daysLeft} يوم` : `In ${result.daysLeft} days`}</p>
+            <p className="text-xs text-mute mb-1">{isAr ? 'موعد الولادة المتوقع' : 'Expected Due Date'}</p>
+            <p className="text-2xl font-black text-brand">{result.dueDate}</p>
+            <p className="text-sm text-mute mt-1">{isAr ? `بعد ${result.daysLeft} يوم` : `In ${result.daysLeft} days`}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <p className="text-xs text-gray-500 mb-1">{isAr ? 'أسبوع الحمل' : 'Pregnancy Week'}</p>
-              <p className="text-2xl font-black text-white">{result.week}</p>
-              <p className="text-xs text-gray-500">{isAr ? `+ ${result.days} أيام` : `+ ${result.days} days`}</p>
+            <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(24,35,28,0.03)', border: '1px solid rgba(24,35,28,0.06)' }}>
+              <p className="text-xs text-mute mb-1">{isAr ? 'أسبوع الحمل' : 'Pregnancy Week'}</p>
+              <p className="text-2xl font-black text-ink">{result.week}</p>
+              <p className="text-xs text-mute">{isAr ? `+ ${result.days} أيام` : `+ ${result.days} days`}</p>
             </div>
-            <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <p className="text-xs text-gray-500 mb-1">{isAr ? 'الثلث' : 'Trimester'}</p>
-              <p className="text-2xl font-black text-white">{result.trimester}</p>
-              <p className="text-xs text-gray-500">{trimesterLabels[result.trimester - 1]}</p>
+            <div className="text-center p-3 rounded-xl" style={{ background: 'rgba(24,35,28,0.03)', border: '1px solid rgba(24,35,28,0.06)' }}>
+              <p className="text-xs text-mute mb-1">{isAr ? 'الثلث' : 'Trimester'}</p>
+              <p className="text-2xl font-black text-ink">{result.trimester}</p>
+              <p className="text-xs text-mute">{trimesterLabels[result.trimester - 1]}</p>
             </div>
           </div>
-          <p className="text-xs text-gray-600 text-center">{isAr ? '⚠️ هذه أداة تقديرية. استشيري طبيبك دائماً' : '⚠️ Estimation only. Always consult your doctor.'}</p>
+          <p className="text-xs text-mute text-center">{isAr ? '⚠️ هذه أداة تقديرية. استشيري طبيبك دائماً' : '⚠️ Estimation only. Always consult your doctor.'}</p>
         </div>
       )}
     </div>

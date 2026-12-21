@@ -46,9 +46,9 @@ export default function PercentageTool({ locale }: { locale: string }) {
             onClick={() => { setMode(m.val); setResult(null) }}
             className="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all min-w-[120px]"
             style={{
-              background: mode === m.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: mode === m.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-              color: mode === m.val ? 'white' : '#9ca3af',
+              background: mode === m.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: mode === m.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+              color: mode === m.val ? 'white' : '#4F5D55',
             }}
           >
             {m.label}
@@ -68,8 +68,8 @@ export default function PercentageTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={calculate}>{isRTL ? 'احسب' : 'Calculate'}</button>
       {result !== null && (
         <div className="result-box text-center">
-          <div className="text-gray-400 text-sm mb-2">{isRTL ? 'النتيجة' : 'Result'}</div>
-          <div className="text-4xl font-black text-cyan-400">{result}</div>
+          <div className="text-mute text-sm mb-2">{isRTL ? 'النتيجة' : 'Result'}</div>
+          <div className="text-4xl font-black text-brand">{result}</div>
         </div>
       )}
     </div>

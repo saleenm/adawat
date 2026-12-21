@@ -32,21 +32,21 @@ export default function AspectRatioTool({ locale }: { locale: string }) {
   return (
     <div className="space-y-5" dir={isRTL ? 'rtl' : 'ltr'}>
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isRTL ? 'الأبعاد الأصلية' : 'Original Dimensions'}</label>
+        <label className="block text-sm text-mute mb-2">{isRTL ? 'الأبعاد الأصلية' : 'Original Dimensions'}</label>
         <div className="grid grid-cols-2 gap-3">
           <input type="number" value={width} onChange={e => setWidth(e.target.value)} placeholder={isRTL ? 'العرض' : 'Width'}
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
           <input type="number" value={height} onChange={e => setHeight(e.target.value)} placeholder={isRTL ? 'الارتفاع' : 'Height'}
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
         </div>
       </div>
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isRTL ? 'البعد المطلوب (اختياري)' : 'Target Dimension (optional)'}</label>
+        <label className="block text-sm text-mute mb-2">{isRTL ? 'البعد المطلوب (اختياري)' : 'Target Dimension (optional)'}</label>
         <div className="grid grid-cols-2 gap-3">
           <input type="number" value={targetW} onChange={e => { setTargetW(e.target.value); setTargetH('') }} placeholder={isRTL ? 'عرض مطلوب' : 'Target Width'}
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
           <input type="number" value={targetH} onChange={e => { setTargetH(e.target.value); setTargetW('') }} placeholder={isRTL ? 'ارتفاع مطلوب' : 'Target Height'}
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
         </div>
       </div>
       <button onClick={calculate} className="btn-primary w-full py-3 rounded-xl font-bold">
@@ -59,9 +59,9 @@ export default function AspectRatioTool({ locale }: { locale: string }) {
             { label: isRTL ? 'العرض' : 'Width', value: result.w },
             { label: isRTL ? 'الارتفاع' : 'Height', value: result.h },
           ].map(item => (
-            <div key={item.label} className="rounded-xl p-4 text-center" style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)' }}>
-              <div className="text-xl font-black text-cyan-400">{item.value}</div>
-              <div className="text-xs text-gray-400 mt-1">{item.label}</div>
+            <div key={item.label} className="rounded-xl p-4 text-center" style={{ background: 'rgba(14,107,69,0.08)', border: '1px solid rgba(14,107,69,0.2)' }}>
+              <div className="text-xl font-black text-brand">{item.value}</div>
+              <div className="text-xs text-mute mt-1">{item.label}</div>
             </div>
           ))}
         </div>

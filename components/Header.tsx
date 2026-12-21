@@ -1,171 +1,55 @@
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
-import { TOOLS } from '@/lib/tools'
+import { usePathname } from 'next/navigation'
+import { Baby, Grid2x2, House, Search } from 'lucide-react'
+import SearchDialog, { openSearch } from './SearchDialog'
+
+export function Logo() {
+  return (
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden>
+      <rect width="34" height="34" rx="9" fill="#0E6B45" />
+      <rect x="7" y="7" width="20" height="8" rx="2.5" fill="#CFE6D5" />
+      <rect x="7" y="18" width="5.5" height="9" rx="2" fill="#fff" /><rect x="14.25" y="18" width="5.5" height="9" rx="2" fill="#fff" /><rect x="21.5" y="18" width="5.5" height="9" rx="2" fill="#FF7A1A" />
+    </svg>
+  )
+}
 
 export default function Header({ locale }: { locale: string }) {
-  const [open, setOpen] = useState(false)
-  const [search, setSearch] = useState('')
-  const [searchOpen, setSearchOpen] = useState(false)
   const pathname = usePathname()
-  const router = useRouter()
-  const isRTL = locale === 'ar'
+  const ar = locale === 'ar'
   const base = `/${locale}`
-  const otherLocale = locale === 'ar' ? 'en' : 'ar'
-  const switchPath = pathname.replace(`/${locale}`, `/${otherLocale}`)
-
-  const searchResults = search.trim().length > 1
-    ? TOOLS.filter(t => {
-        const q = search.toLowerCase()
-        return t.name.ar.includes(search) || t.name.en.toLowerCase().includes(q) || t.keywords.some(k => k.toLowerCase().includes(q))
-      }).slice(0, 5)
-    : []
-
+  const other = ar ? 'en' : 'ar'
+  const links = [
+    { href: base, label: ar ? 'الرئيسية' : 'Home', icon: House, on: pathname === base },
+    { href: `${base}/categories`, label: ar ? 'التصنيفات' : 'Categories', icon: Grid2x2, on: pathname.startsWith(`${base}/categories`) || pathname.startsWith(`${base}/tools`) },
+    { href: `${base}/kids`, label: ar ? 'أوراق الأطفال' : 'Kids sheets', icon: Baby, on: pathname.startsWith(`${base}/kids`) },
+  ]
+  const [home, cats, kids] = links
   return (
-    <header
-      style={{
-        background: 'rgba(2,4,15,0.85)',
-        backdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(6,182,212,0.1)',
-      }}
-      className="sticky top-0 z-50"
-    >
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        {/* Logo */}
-        <Link href={base} className="flex items-center gap-2 flex-shrink-0">
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-lg"
-            style={{ background: 'linear-gradient(135deg, #06b6d4, #3b82f6)' }}
-          >
-            🔧
-          </div>
-          <span
-            className="font-black text-lg"
-            style={{
-              background: 'linear-gradient(135deg, #06b6d4, #93c5fd)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            أدوات
-          </span>
-        </Link>
-
-        {/* Right actions */}
-        <div className="flex items-center gap-2 ms-auto">
-          <nav className="hidden md:flex items-center gap-1 text-sm">
-            <Link href={base} className="px-3 py-1.5 text-gray-400 hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/10">
-              {isRTL ? 'الرئيسية' : 'Home'}
-            </Link>
-            <Link href={`${base}/categories`} className="px-3 py-1.5 text-gray-400 hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/10">
-              {isRTL ? 'التصنيفات' : 'Categories'}
-            </Link>
-            <Link href={`${base}/kids`} className="px-3 py-1.5 text-gray-400 hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/10">
-              {isRTL ? 'أوراق الأطفال' : 'Kids'}
-            </Link>
+    <>
+      <a href="#main" className="skip">{ar ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper" style={{ viewTransitionName: "site-header" }}>
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+          <Link href={base} className="flex items-center gap-2.5 text-xl font-extrabold"><Logo />{ar ? 'أدوات' : 'Adawat'}</Link>
+          <nav aria-label={ar ? 'القائمة' : 'Main'} className="ms-6 hidden gap-1 md:flex">
+            {links.map((l) => <Link key={l.href} href={l.href} aria-current={l.on ? 'page' : undefined} className="nav-link">{l.label}</Link>)}
           </nav>
-
-          {/* Header search */}
-          <div className="relative hidden md:block">
-            <div
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl cursor-pointer transition-all duration-200"
-              style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}
-              onClick={() => setSearchOpen(true)}
-            >
-              <svg width="14" height="14" fill="none" stroke="rgba(148,163,184,0.6)" strokeWidth="2" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-              </svg>
-              {!searchOpen ? (
-                <span className="text-xs" style={{ color: 'rgba(148,163,184,0.5)' }}>{isRTL ? 'بحث...' : 'Search...'}</span>
-              ) : (
-                <input
-                  autoFocus
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                  onBlur={() => setTimeout(() => { setSearchOpen(false); setSearch('') }, 150)}
-                  className="bg-transparent outline-none text-xs w-32"
-                  style={{ color: '#e2e8f0', fontFamily: 'var(--font-cairo)' }}
-                  placeholder={isRTL ? 'ابحث...' : 'Search...'}
-                  dir={isRTL ? 'rtl' : 'ltr'}
-                />
-              )}
-            </div>
-            {searchOpen && searchResults.length > 0 && (
-              <div
-                className="absolute top-full mt-1 w-64 rounded-xl overflow-hidden z-50"
-                style={{ background: 'rgba(8,12,28,0.98)', border: '1px solid rgba(6,182,212,0.2)', boxShadow: '0 16px 48px rgba(0,0,0,0.6)' }}
-              >
-                {searchResults.map((t, i) => (
-                  <button
-                    key={t.slug}
-                    onMouseDown={() => { router.push(`/${locale}/tools/${t.slug}`); setSearchOpen(false); setSearch('') }}
-                    className="w-full flex items-center gap-3 px-4 py-2.5 text-start hover:bg-white/5 transition-colors"
-                    style={{ borderBottom: i < searchResults.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}
-                  >
-                    <span className="text-lg">{t.icon}</span>
-                    <span className="text-xs font-bold text-white">{isRTL ? t.name.ar : t.name.en}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <Link
-            href={switchPath}
-            className="text-xs px-3 py-1.5 rounded-lg border font-bold transition-colors"
-            style={{ borderColor: 'rgba(6,182,212,0.3)', color: '#06b6d4' }}
-          >
-            {otherLocale === 'ar' ? 'عربي' : 'EN'}
-          </Link>
-          <button className="md:hidden text-gray-400" onClick={() => setOpen(!open)}>
-            <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              {open ? (
-                <path d="M18 6L6 18M6 6l12 12" />
-              ) : (
-                <path d="M3 12h18M3 6h18M3 18h18" />
-              )}
-            </svg>
+          <button onClick={openSearch} className="ms-auto hidden min-h-11 w-56 items-center gap-2.5 rounded-xl bg-white px-4 text-sm text-mute ring-1 ring-line transition-shadow hover:ring-brand md:flex">
+            <Search size={17} aria-hidden />{ar ? 'ابحث عن أداة' : 'Find a tool'}<kbd className="ms-auto rounded-md bg-ink/5 px-2 py-0.5 font-sans text-xs">/</kbd>
           </button>
+          <Link href={pathname.replace(base, `/${other}`)} lang={other} hrefLang={other} className="ms-auto grid min-h-11 min-w-11 place-items-center rounded-xl px-3 text-sm font-bold hover:bg-ink/5 md:ms-0">{ar ? 'English' : 'عربي'}</Link>
         </div>
-      </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div
-          className="md:hidden px-4 pb-4 space-y-2"
-          style={{ borderTop: '1px solid rgba(6,182,212,0.1)' }}
-        >
-          <Link
-            href={base}
-            onClick={() => setOpen(false)}
-            className="block py-2 text-gray-400 hover:text-cyan-400"
-          >
-            {isRTL ? 'الرئيسية' : 'Home'}
-          </Link>
-          <Link
-            href={`${base}/categories`}
-            onClick={() => setOpen(false)}
-            className="block py-2 text-gray-400 hover:text-cyan-400"
-          >
-            {isRTL ? 'التصنيفات' : 'Categories'}
-          </Link>
-          <Link
-            href={`${base}/kids`}
-            onClick={() => setOpen(false)}
-            className="block py-2 text-gray-400 hover:text-cyan-400"
-          >
-            {isRTL ? 'أوراق الأطفال' : 'Kids'}
-          </Link>
-          <Link
-            href={switchPath}
-            onClick={() => setOpen(false)}
-            className="block py-2 text-cyan-400 font-bold"
-          >
-            {otherLocale === 'ar' ? 'عربي' : 'EN'}
-          </Link>
-        </div>
-      )}
-    </header>
+      </header>
+      <nav aria-label={ar ? 'التنقل السريع' : 'Quick navigation'} className="tabbar md:hidden">
+        {[home, cats].map((l) => <Tab key={l.href} {...l} />)}
+        <button onClick={openSearch} className="tab"><span className="tab-icon"><Search size={22} aria-hidden /></span>{ar ? 'بحث' : 'Search'}</button>
+        <Tab {...kids} label={ar ? 'الأطفال' : 'Kids'} />
+      </nav>
+      <SearchDialog locale={locale} />
+    </>
   )
+}
+
+function Tab({ href, label, icon: Icon, on }: { href: string; label: string; icon: typeof House; on: boolean }) {
+  return <Link href={href} aria-current={on ? 'page' : undefined} className="tab"><span className="tab-icon"><Icon size={22} aria-hidden /></span>{label}</Link>
 }

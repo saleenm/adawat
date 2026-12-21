@@ -23,12 +23,7 @@ export default function ShareButton({ title, locale }: { title: string; locale: 
   return (
     <button
       onClick={share}
-      className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-bold transition-all duration-200"
-      style={{
-        background: state !== 'idle' ? 'rgba(34,197,94,0.12)' : 'rgba(255,255,255,0.05)',
-        color: state !== 'idle' ? '#4ade80' : 'rgba(148,163,184,0.7)',
-        border: `1px solid ${state !== 'idle' ? 'rgba(34,197,94,0.25)' : 'rgba(255,255,255,0.08)'}`,
-      }}
+      className={`flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold ring-1 transition-colors ${state !== 'idle' ? 'bg-brand text-white ring-brand' : 'bg-white ring-line hover:ring-brand'}`}
     >
       {state === 'copied' ? (
         <>

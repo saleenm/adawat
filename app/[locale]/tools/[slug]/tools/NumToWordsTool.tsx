@@ -93,18 +93,18 @@ export default function NumToWordsTool({ locale }: { locale: string }) {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'أدخل الرقم' : 'Enter Number'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'أدخل الرقم' : 'Enter Number'}</label>
         <input className="tool-input text-xl font-bold" type="number" value={num}
           onChange={e => setNum(e.target.value)} placeholder="1540.50" />
       </div>
 
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'العملة' : 'Currency'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'العملة' : 'Currency'}</label>
         <div className="flex flex-wrap gap-2">
           {CURRENCIES.map(c => (
             <button key={c.val} onClick={() => setCurrency(c.val)}
               className="text-xs px-3 py-1.5 rounded-lg font-medium transition-all"
-              style={{ background: currency === c.val ? 'linear-gradient(135deg,#06b6d4,#3b82f6)' : 'rgba(255,255,255,0.04)', color: currency === c.val ? '#fff' : '#9ca3af', border: `1px solid ${currency === c.val ? 'transparent' : 'rgba(255,255,255,0.08)'}` }}>
+              style={{ background: currency === c.val ? '#0E6B45' : 'rgba(24,35,28,0.04)', color: currency === c.val ? '#fff' : '#4F5D55', border: `1px solid ${currency === c.val ? 'transparent' : 'rgba(24,35,28,0.08)'}` }}>
               {c.label}
             </button>
           ))}
@@ -112,20 +112,20 @@ export default function NumToWordsTool({ locale }: { locale: string }) {
       </div>
 
       <button className="btn-primary w-full" onClick={convert}>
-        {isAr ? '🔡 حوّل إلى حروف' : '🔡 Convert to Words'}
+        {isAr ? 'حوّل إلى حروف' : 'Convert to Words'}
       </button>
 
       {result && (
         <div className="result-box">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-cyan-400 font-bold text-sm">{isAr ? 'النتيجة (التفقيط)' : 'Result'}</span>
+            <span className="text-brand font-bold text-sm">{isAr ? 'النتيجة (التفقيط)' : 'Result'}</span>
             <button onClick={copy} className="text-xs px-3 py-1.5 rounded-lg font-bold"
-              style={{ background: copied ? 'rgba(34,197,94,0.15)' : 'rgba(6,182,212,0.1)', color: copied ? '#4ade80' : '#06b6d4', border: `1px solid ${copied ? 'rgba(34,197,94,0.3)' : 'rgba(6,182,212,0.2)'}` }}>
+              style={{ background: copied ? 'rgba(14,107,69,0.15)' : 'rgba(14,107,69,0.1)', color: copied ? '#0E6B45' : '#0E6B45', border: `1px solid ${copied ? 'rgba(14,107,69,0.3)' : 'rgba(14,107,69,0.2)'}` }}>
               {copied ? '✓' : (isAr ? 'نسخ' : 'Copy')}
             </button>
           </div>
-          <p className="text-white text-lg font-bold leading-relaxed text-right" dir="rtl">{result}</p>
-          <p className="text-xs text-gray-600 mt-3">{isAr ? '💡 انسخ النص واستخدمه مباشرة في الشيكات والفواتير الرسمية' : '💡 Copy and use directly in official checks and invoices'}</p>
+          <p className="text-ink text-lg font-bold leading-relaxed text-right" dir="rtl">{result}</p>
+          <p className="text-xs text-mute mt-3">{isAr ? 'انسخ النص واستخدمه مباشرة في الشيكات والفواتير الرسمية' : 'Copy and use directly in official checks and invoices'}</p>
         </div>
       )}
     </div>

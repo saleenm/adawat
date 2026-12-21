@@ -49,9 +49,9 @@ export default function CompoundInterestTool({ locale }: { locale: string }) {
                 onClick={() => setN(opt.val)}
                 className="flex-1 py-2 rounded-xl text-xs font-bold transition-all"
                 style={{
-                  background: n === opt.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: n === opt.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: n === opt.val ? 'white' : '#9ca3af',
+                  background: n === opt.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: n === opt.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: n === opt.val ? 'white' : '#4F5D55',
                 }}
               >
                 {opt.label}
@@ -63,17 +63,17 @@ export default function CompoundInterestTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={calculate}>{isRTL ? 'احسب النمو' : 'Calculate Growth'}</button>
       {result && (
         <div className="result-box space-y-3">
-          <div className="flex justify-between border-b border-cyan-900/20 pb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'رأس المال الأولي' : 'Initial principal'}</span>
-            <span className="text-white font-bold">{parseFloat(principal).toLocaleString()} {isRTL ? 'ريال' : 'SAR'}</span>
+          <div className="flex justify-between border-b border-line pb-2">
+            <span className="text-mute text-sm">{isRTL ? 'رأس المال الأولي' : 'Initial principal'}</span>
+            <span className="text-ink font-bold">{(parseFloat(principal) || 0).toLocaleString()} {isRTL ? 'ريال' : 'SAR'}</span>
           </div>
-          <div className="flex justify-between border-b border-cyan-900/20 pb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'الفائدة المكتسبة' : 'Interest earned'}</span>
-            <span className="text-green-400 font-bold">+{result.earned.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
+          <div className="flex justify-between border-b border-line pb-2">
+            <span className="text-mute text-sm">{isRTL ? 'الفائدة المكتسبة' : 'Interest earned'}</span>
+            <span className="text-good font-bold">+{result.earned.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
           </div>
           <div className="text-center pt-2">
-            <div className="text-gray-400 text-sm mb-1">{isRTL ? 'القيمة النهائية' : 'Final value'}</div>
-            <div className="text-3xl font-black text-cyan-400">{result.final.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
+            <div className="text-mute text-sm mb-1">{isRTL ? 'القيمة النهائية' : 'Final value'}</div>
+            <div className="text-3xl font-black text-brand">{result.final.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
           </div>
         </div>
       )}

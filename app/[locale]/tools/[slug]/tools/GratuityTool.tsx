@@ -43,14 +43,14 @@ export default function GratuityTool({ locale }: { locale: string }) {
     <div className="space-y-5" dir={isRTL ? 'rtl' : 'ltr'}>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm text-gray-400 mb-1">{isRTL ? 'آخر أجر شهري فعلي (ريال)' : 'Last monthly wage (SAR)'}</label>
+          <label className="block text-sm text-mute mb-1">{isRTL ? 'آخر أجر شهري فعلي (ريال)' : 'Last monthly wage (SAR)'}</label>
           <input type="number" value={salary} onChange={e => setSalary(e.target.value)} placeholder="5000"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="w-full bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
         </div>
         <div>
-          <label className="block text-sm text-gray-400 mb-1">{isRTL ? 'سنوات الخدمة' : 'Years of Service'}</label>
+          <label className="block text-sm text-mute mb-1">{isRTL ? 'سنوات الخدمة' : 'Years of Service'}</label>
           <input type="number" value={years} onChange={e => setYears(e.target.value)} placeholder="7"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-500/50" />
+            className="w-full bg-ink/5 border border-line rounded-xl px-4 py-2.5 text-ink outline-none focus:border-brand" />
         </div>
       </div>
       <div>
@@ -63,13 +63,13 @@ export default function GratuityTool({ locale }: { locale: string }) {
       <button onClick={calculate} className="btn-primary w-full py-3 rounded-xl font-bold">
         {isRTL ? 'احسب المكافأة' : 'Calculate Gratuity'}
       </button>
-      <p className="text-xs text-gray-500">{isRTL ? 'حسب المادتين 84 و85 من نظام العمل. توجد استثناءات (المادتان 80 و87)، فراجع الموارد البشرية قبل الاعتماد على الرقم.' : 'Based on articles 84 and 85 of the Saudi Labour Law. Exceptions exist (articles 80 and 87), so check with HR before relying on this figure.'}</p>
+      <p className="text-xs text-mute">{isRTL ? 'حسب المادتين 84 و85 من نظام العمل. توجد استثناءات (المادتان 80 و87)، فراجع الموارد البشرية قبل الاعتماد على الرقم.' : 'Based on articles 84 and 85 of the Saudi Labour Law. Exceptions exist (articles 80 and 87), so check with HR before relying on this figure.'}</p>
       {result !== null && (
-        <div className="rounded-xl p-5 text-center space-y-3" style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)' }}>
-          <div className="text-sm text-gray-400">{isRTL ? 'إجمالي المكافأة' : 'Total Gratuity'}</div>
-          <div className="text-4xl font-black text-cyan-400">{result.amount.toLocaleString('en', { maximumFractionDigits: 2 })} <span className="text-lg">{isRTL ? 'ريال' : 'SAR'}</span></div>
-          <div className="space-y-1 pt-2 border-t border-white/10">
-            {result.details.map((d, i) => <div key={i} className="text-sm text-gray-300">{d}</div>)}
+        <div className="rounded-xl p-5 text-center space-y-3" style={{ background: 'rgba(14,107,69,0.08)', border: '1px solid rgba(14,107,69,0.2)' }}>
+          <div className="text-sm text-mute">{isRTL ? 'إجمالي المكافأة' : 'Total Gratuity'}</div>
+          <div className="text-4xl font-black text-brand">{result.amount.toLocaleString('en', { maximumFractionDigits: 2 })} <span className="text-lg">{isRTL ? 'ريال' : 'SAR'}</span></div>
+          <div className="space-y-1 pt-2 border-t border-line">
+            {result.details.map((d, i) => <div key={i} className="text-sm text-ink">{d}</div>)}
           </div>
         </div>
       )}

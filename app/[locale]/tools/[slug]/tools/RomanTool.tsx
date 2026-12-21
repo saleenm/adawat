@@ -75,9 +75,9 @@ export default function RomanTool({ locale }: { locale: string }) {
             onClick={() => { setMode(m.val); setResult(''); setError('') }}
             className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
             style={{
-              background: mode === m.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: mode === m.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-              color: mode === m.val ? 'white' : '#9ca3af',
+              background: mode === m.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: mode === m.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+              color: mode === m.val ? 'white' : '#4F5D55',
             }}
           >
             {m.label}
@@ -96,7 +96,7 @@ export default function RomanTool({ locale }: { locale: string }) {
           placeholder={mode === 'toRoman' ? '2024' : 'MMXXIV'}
           dir="ltr"
         />
-        {error && <p className="text-red-400 text-sm mt-1">{error}</p>}
+        {error && <p className="text-bad text-sm mt-1">{error}</p>}
       </div>
       <button className="btn-primary w-full mb-5" onClick={convert}>{isRTL ? 'حوّل' : 'Convert'}</button>
       {result && (
@@ -104,23 +104,23 @@ export default function RomanTool({ locale }: { locale: string }) {
           <div className="flex justify-end mb-2">
             <button
               className="text-xs px-3 py-1 rounded-lg font-bold"
-              style={{ background: 'rgba(6,182,212,0.1)', color: '#06b6d4', border: '1px solid rgba(6,182,212,0.2)' }}
+              style={{ background: 'rgba(14,107,69,0.1)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}
               onClick={copy}
             >
               {copied ? '✓' : (isRTL ? 'نسخ' : 'Copy')}
             </button>
           </div>
-          <div className="text-4xl font-black text-cyan-400 font-mono">{result}</div>
+          <div className="text-4xl font-black text-brand font-mono">{result}</div>
         </div>
       )}
 
-      <div className="mt-6 p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="text-gray-500 text-xs mb-2 font-bold">{isRTL ? 'مرجع سريع' : 'Quick reference'}</div>
+      <div className="mt-6 p-4 rounded-xl" style={{ background: 'rgba(24,35,28,0.02)', border: '1px solid rgba(24,35,28,0.06)' }}>
+        <div className="text-mute text-xs mb-2 font-bold">{isRTL ? 'مرجع سريع' : 'Quick reference'}</div>
         <div className="grid grid-cols-4 gap-1 text-xs">
           {[['I','1'],['V','5'],['X','10'],['L','50'],['C','100'],['D','500'],['M','1000'],['IV','4'],['IX','9'],['XL','40'],['XC','90'],['CD','400'],['CM','900']].map(([sym, val]) => (
-            <div key={sym} className="flex justify-between px-2 py-1 rounded" style={{ background: 'rgba(6,182,212,0.05)' }}>
-              <span className="text-cyan-400 font-mono font-bold">{sym}</span>
-              <span className="text-gray-500">{val}</span>
+            <div key={sym} className="flex justify-between px-2 py-1 rounded" style={{ background: 'rgba(14,107,69,0.05)' }}>
+              <span className="text-brand font-mono font-bold">{sym}</span>
+              <span className="text-mute">{val}</span>
             </div>
           ))}
         </div>

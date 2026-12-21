@@ -82,9 +82,9 @@ export default function SocialSizesTool({ locale }: { locale: string }) {
             onClick={() => setSelected(p.name)}
             className="py-1.5 px-3 rounded-xl text-sm font-bold transition-all"
             style={{
-              background: selected === p.name ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: selected === p.name ? 'none' : '1px solid rgba(6,182,212,0.15)',
-              color: selected === p.name ? 'white' : '#9ca3af',
+              background: selected === p.name ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: selected === p.name ? 'none' : '1px solid rgba(14,107,69,0.15)',
+              color: selected === p.name ? 'white' : '#4F5D55',
             }}
           >
             {p.icon} {p.name}
@@ -97,15 +97,15 @@ export default function SocialSizesTool({ locale }: { locale: string }) {
           <div
             key={size.type}
             className="flex items-center justify-between p-4 rounded-xl"
-            style={{ background: 'rgba(6,182,212,0.05)', border: '1px solid rgba(6,182,212,0.12)' }}
+            style={{ background: 'rgba(14,107,69,0.05)', border: '1px solid rgba(14,107,69,0.12)' }}
           >
             <div>
-              <div className="text-white font-bold">{size.type}</div>
-              <div className="text-gray-500 text-xs">{isRTL ? 'الأبعاد' : 'Dimensions'}</div>
+              <div className="text-ink font-bold">{size.type}</div>
+              <div className="text-mute text-xs">{isRTL ? 'الأبعاد' : 'Dimensions'}</div>
             </div>
             <div className="text-right">
-              <div className="text-cyan-400 font-black font-mono">{size.w} × {size.h}</div>
-              <div className="text-gray-500 text-xs">{isRTL ? 'بكسل' : 'px'}</div>
+              <div className="text-brand font-black font-mono">{size.w} × {size.h}</div>
+              <div className="text-mute text-xs">{isRTL ? 'بكسل' : 'px'}</div>
             </div>
           </div>
         ))}

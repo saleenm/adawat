@@ -35,23 +35,18 @@ export default async function PrivacyPage({ params }: Props) {
     <div className="max-w-3xl mx-auto px-4 py-16">
       <h1
         className="text-3xl font-black mb-2"
-        style={{
-          background: 'linear-gradient(135deg, #fff, #06b6d4)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-        }}
       >
         {isRTL ? 'سياسة الخصوصية' : 'Privacy Policy'}
       </h1>
-      <p className="text-gray-500 mb-10 text-sm">
+      <p className="text-mute mb-10 text-sm">
         {isRTL ? 'آخر تحديث: يناير 2025' : 'Last updated: January 2025'}
       </p>
 
       <div className="space-y-5">
         {sections.map(sec => (
           <div key={sec.title} className="glass rounded-2xl p-6">
-            <h2 className="font-black text-white mb-2">{sec.title}</h2>
-            <p className="text-gray-400 leading-relaxed text-sm">{sec.body}</p>
+            <h2 className="font-black text-ink mb-2">{sec.title}</h2>
+            <p className="text-mute leading-relaxed text-sm">{sec.body}</p>
           </div>
         ))}
       </div>

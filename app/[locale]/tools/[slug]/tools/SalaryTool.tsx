@@ -29,7 +29,7 @@ export default function SalaryTool({ locale }: { locale: string }) {
         <div>
           <label className="tool-label">{isRTL ? 'الأساسي + بدل السكن (ريال)' : 'Basic salary + housing (SAR)'}</label>
           <input className="tool-input" type="number" value={base} onChange={e => setBase(e.target.value)} placeholder={gross || '8,000'} />
-          <p className="text-xs text-gray-500 mt-1">{isRTL ? 'التأمينات تُحسب على هذا المبلغ فقط. إذا تركته فارغاً حسبناها على الراتب كاملاً.' : 'GOSI applies to this amount only. Leave it empty to use the full salary.'}</p>
+          <p className="text-xs text-mute mt-1">{isRTL ? 'التأمينات تُحسب على هذا المبلغ فقط. إذا تركته فارغاً حسبناها على الراتب كاملاً.' : 'GOSI applies to this amount only. Leave it empty to use the full salary.'}</p>
         </div>
         <div>
           <label className="tool-label">{isRTL ? 'التأمينات الاجتماعية' : 'Social insurance (GOSI)'}</label>
@@ -38,7 +38,7 @@ export default function SalaryTool({ locale }: { locale: string }) {
             <option value="10.75">{isRTL ? 'سعودي، النظام الجديد (10.75%)' : 'Saudi, new system (10.75%)'}</option>
             <option value="0">{isRTL ? 'غير سعودي (0%)' : 'Non-Saudi (0%)'}</option>
           </select>
-          <p className="text-xs text-gray-500 mt-1">{isRTL ? 'نسب ديسمبر 2026. نسبة النظام الجديد تزيد كل يوليو حتى 2028.' : 'Rates as of December 2026. The new-system rate rises every July until 2028.'}</p>
+          <p className="text-xs text-mute mt-1">{isRTL ? 'نسب ديسمبر 2026. نسبة النظام الجديد تزيد كل يوليو حتى 2028.' : 'Rates as of December 2026. The new-system rate rises every July until 2028.'}</p>
         </div>
         <div>
           <label className="tool-label">{isRTL ? 'خصومات أخرى (ريال)' : 'Other deductions (SAR)'}</label>
@@ -48,12 +48,12 @@ export default function SalaryTool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={calculate}>{isRTL ? 'احسب الراتب الصافي' : 'Calculate Net Salary'}</button>
       {result && (
         <div className="result-box space-y-3">
-          <Row label={isRTL ? 'الراتب الإجمالي' : 'Gross salary'} value={`${parseFloat(gross).toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} />
-          <Row label={isRTL ? `التأمينات الاجتماعية (${gosiRate}%)` : `GOSI (${gosiRate}%)`} value={`- ${result.gosi.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} color="#f87171" />
-          {result.other > 0 && <Row label={isRTL ? 'خصومات أخرى' : 'Other deductions'} value={`- ${result.other.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} color="#f87171" />}
-          <div className="pt-3 border-t border-cyan-900/30 text-center">
-            <div className="text-gray-400 text-sm mb-1">{isRTL ? 'الراتب الصافي' : 'Net salary'}</div>
-            <div className="text-3xl font-black text-cyan-400">{result.net.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
+          <Row label={isRTL ? 'الراتب الإجمالي' : 'Gross salary'} value={`${(parseFloat(gross) || 0).toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} />
+          <Row label={isRTL ? `التأمينات الاجتماعية (${gosiRate}%)` : `GOSI (${gosiRate}%)`} value={`- ${result.gosi.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} color="#B3261E" />
+          {result.other > 0 && <Row label={isRTL ? 'خصومات أخرى' : 'Other deductions'} value={`- ${result.other.toFixed(2)} ${isRTL ? 'ريال' : 'SAR'}`} color="#B3261E" />}
+          <div className="pt-3 border-t border-line text-center">
+            <div className="text-mute text-sm mb-1">{isRTL ? 'الراتب الصافي' : 'Net salary'}</div>
+            <div className="text-3xl font-black text-brand">{result.net.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
           </div>
         </div>
       )}
@@ -63,9 +63,9 @@ export default function SalaryTool({ locale }: { locale: string }) {
 
 function Row({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="flex justify-between items-center border-b border-cyan-900/20 pb-2">
-      <span className="text-gray-400 text-sm">{label}</span>
-      <span className="font-bold" style={{ color: color || 'white' }}>{value}</span>
+    <div className="flex justify-between items-center border-b border-line pb-2">
+      <span className="text-mute text-sm">{label}</span>
+      <span className="font-bold" style={{ color: color || '#18231C' }}>{value}</span>
     </div>
   )
 }

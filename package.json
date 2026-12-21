@@ -9,9 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1",
     "@fontsource-variable/cairo": "^5.3.1",
     "@fontsource/andika": "^5.3.1",
     "@fontsource/scheherazade-new": "^5.3.1",
+    "lucide-react": "^1.94.0",
     "next": "16.3.0",
     "next-intl": "^4.13.5",
     "qrcode": "^1.5.4",

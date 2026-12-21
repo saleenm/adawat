@@ -47,17 +47,17 @@ export default function RandomTool({ locale }: { locale: string }) {
         </div>
         <label className="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" checked={isDecimal} onChange={e => setIsDecimal(e.target.checked)} />
-          <span className="text-gray-300 text-sm">{isRTL ? 'أرقام عشرية' : 'Decimal numbers'}</span>
+          <span className="text-ink text-sm">{isRTL ? 'أرقام عشرية' : 'Decimal numbers'}</span>
         </label>
       </div>
       <button className="btn-primary w-full mb-5" onClick={generate}>{isRTL ? 'أنشئ أرقاماً عشوائية' : 'Generate Random Numbers'}</button>
       {results.length > 0 && (
         <div className="result-box">
           <div className="flex justify-between items-center mb-3">
-            <span className="text-gray-400 text-sm">{results.length} {isRTL ? 'رقم' : 'numbers'}</span>
+            <span className="text-mute text-sm">{results.length} {isRTL ? 'رقم' : 'numbers'}</span>
             <button
               className="text-xs px-3 py-1 rounded-lg font-bold"
-              style={{ background: 'rgba(6,182,212,0.1)', color: '#06b6d4', border: '1px solid rgba(6,182,212,0.2)' }}
+              style={{ background: 'rgba(14,107,69,0.1)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}
               onClick={copy}
             >
               {copied ? '✓' : (isRTL ? 'نسخ الكل' : 'Copy all')}
@@ -67,8 +67,8 @@ export default function RandomTool({ locale }: { locale: string }) {
             {results.map((n, i) => (
               <span
                 key={i}
-                className="px-3 py-1.5 rounded-xl font-mono font-bold text-cyan-400"
-                style={{ background: 'rgba(6,182,212,0.1)', border: '1px solid rgba(6,182,212,0.2)' }}
+                className="px-3 py-1.5 rounded-xl font-mono font-bold text-brand"
+                style={{ background: 'rgba(14,107,69,0.1)', border: '1px solid rgba(14,107,69,0.2)' }}
               >
                 {n}
               </span>

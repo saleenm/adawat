@@ -51,7 +51,7 @@ export default function HashtagTool({ locale }: { locale: string }) {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'موضوع المنشور أو الفيديو' : 'Post or Video Topic'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'موضوع المنشور أو الفيديو' : 'Post or Video Topic'}</label>
         <input
           className="tool-input"
           placeholder={isAr ? 'مثال: وصفة طبخ سهلة، رحلة إلى دبي، تمارين رياضية...' : 'e.g. easy cooking recipe, Dubai trip, workout...'}
@@ -62,12 +62,12 @@ export default function HashtagTool({ locale }: { locale: string }) {
       </div>
 
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'المنصة' : 'Platform'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'المنصة' : 'Platform'}</label>
         <div className="flex gap-3">
           {(['instagram', 'tiktok'] as const).map(p => (
             <button key={p} onClick={() => setPlatform(p)}
               className="px-4 py-2 rounded-xl text-sm font-bold transition-all"
-              style={{ background: platform === p ? 'linear-gradient(135deg,#06b6d4,#3b82f6)' : 'rgba(255,255,255,0.04)', color: platform === p ? '#fff' : '#6b7280', border: `1px solid ${platform === p ? 'transparent' : 'rgba(255,255,255,0.08)'}` }}>
+              style={{ background: platform === p ? '#0E6B45' : 'rgba(24,35,28,0.04)', color: platform === p ? '#fff' : '#4F5D55', border: `1px solid ${platform === p ? 'transparent' : 'rgba(24,35,28,0.08)'}` }}>
               {p === 'instagram' ? '📸 Instagram (20)' : '🎵 TikTok (10)'}
             </button>
           ))}
@@ -75,27 +75,27 @@ export default function HashtagTool({ locale }: { locale: string }) {
       </div>
 
       <button className="btn-primary w-full" onClick={generate}>
-        {isAr ? '✨ أنشئ الهاشتاغات' : '✨ Generate Hashtags'}
+        {isAr ? 'أنشئ الهاشتاغات' : 'Generate Hashtags'}
       </button>
 
       {tags.length > 0 && (
         <div className="result-box">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-cyan-400 font-bold text-sm">{tags.length} {isAr ? 'هاشتاغ جاهز' : 'hashtags ready'}</span>
+            <span className="text-brand font-bold text-sm">{tags.length} {isAr ? 'هاشتاغ جاهز' : 'hashtags ready'}</span>
             <button onClick={copy} className="text-xs px-3 py-1.5 rounded-lg font-bold transition-colors"
-              style={{ background: copied ? 'rgba(34,197,94,0.15)' : 'rgba(6,182,212,0.1)', color: copied ? '#4ade80' : '#06b6d4', border: `1px solid ${copied ? 'rgba(34,197,94,0.3)' : 'rgba(6,182,212,0.2)'}` }}>
+              style={{ background: copied ? 'rgba(14,107,69,0.15)' : 'rgba(14,107,69,0.1)', color: copied ? '#0E6B45' : '#0E6B45', border: `1px solid ${copied ? 'rgba(14,107,69,0.3)' : 'rgba(14,107,69,0.2)'}` }}>
               {copied ? (isAr ? '✓ تم النسخ' : '✓ Copied!') : (isAr ? 'نسخ الكل' : 'Copy All')}
             </button>
           </div>
           <div className="flex flex-wrap gap-2">
             {tags.map(tag => (
               <span key={tag} className="text-sm px-3 py-1 rounded-full"
-                style={{ background: 'rgba(6,182,212,0.08)', color: '#67e8f9', border: '1px solid rgba(6,182,212,0.2)' }}>
+                style={{ background: 'rgba(14,107,69,0.08)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}>
                 {tag}
               </span>
             ))}
           </div>
-          <p className="text-xs text-gray-600 mt-4">{isAr ? '💡 الصق هذه الهاشتاغات مباشرة في منشورك' : '💡 Paste these hashtags directly in your post'}</p>
+          <p className="text-xs text-mute mt-4">{isAr ? 'الصق هذه الهاشتاغات مباشرة في منشورك' : 'Paste these hashtags directly in your post'}</p>
         </div>
       )}
     </div>

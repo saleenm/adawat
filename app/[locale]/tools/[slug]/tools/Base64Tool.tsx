@@ -40,9 +40,9 @@ export default function Base64Tool({ locale }: { locale: string }) {
             onClick={() => { setMode(m.val); setResult(''); setError('') }}
             className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
             style={{
-              background: mode === m.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: mode === m.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-              color: mode === m.val ? 'white' : '#9ca3af',
+              background: mode === m.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: mode === m.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+              color: mode === m.val ? 'white' : '#4F5D55',
             }}
           >
             {m.label}
@@ -64,20 +64,20 @@ export default function Base64Tool({ locale }: { locale: string }) {
       <button className="btn-primary w-full mb-5" onClick={convert}>
         {mode === 'encode' ? (isRTL ? 'شفّر' : 'Encode') : (isRTL ? 'فك التشفير' : 'Decode')}
       </button>
-      {error && <p className="text-red-400 text-sm mb-3">{error}</p>}
+      {error && <p className="text-bad text-sm mb-3">{error}</p>}
       {result && (
         <div className="result-box">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'النتيجة' : 'Result'}</span>
+            <span className="text-mute text-sm">{isRTL ? 'النتيجة' : 'Result'}</span>
             <button
               className="text-xs px-3 py-1 rounded-lg font-bold"
-              style={{ background: 'rgba(6,182,212,0.1)', color: '#06b6d4', border: '1px solid rgba(6,182,212,0.2)' }}
+              style={{ background: 'rgba(14,107,69,0.1)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}
               onClick={copy}
             >
               {copied ? (isRTL ? '✓ تم!' : '✓ Copied!') : (isRTL ? 'نسخ' : 'Copy')}
             </button>
           </div>
-          <p className="text-cyan-400 font-mono text-sm break-all">{result}</p>
+          <p className="text-brand font-mono text-sm break-all">{result}</p>
         </div>
       )}
     </div>

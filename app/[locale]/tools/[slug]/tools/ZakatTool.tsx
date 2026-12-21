@@ -58,7 +58,7 @@ export default function ZakatTool({ locale }: { locale: string }) {
             <input className="tool-input" type="number" value={gramPrice} onChange={e => setGramPrice(e.target.value)} placeholder={isRTL ? 'عيار 24' : '24 karat'} />
           </div>
         </div>
-        <p className="text-xs text-gray-500">{isRTL ? 'تجب الزكاة إذا بلغ المال النصاب ومرّ عليه عام هجري كامل.' : 'Zakat is due when the wealth reaches the nisab and a full Hijri year has passed.'}</p>
+        <p className="text-xs text-mute">{isRTL ? 'تجب الزكاة إذا بلغ المال النصاب ومرّ عليه عام هجري كامل.' : 'Zakat is due when the wealth reaches the nisab and a full Hijri year has passed.'}</p>
       </div>
       <div className="flex gap-3 mb-5">
         <button className="btn-primary flex-1" onClick={calculate} disabled={!(parseFloat(gramPrice) > 0)}>{isRTL ? 'احسب الزكاة' : 'Calculate Zakat'}</button>
@@ -66,24 +66,24 @@ export default function ZakatTool({ locale }: { locale: string }) {
       </div>
       {result && (
         <div className="result-box space-y-3">
-          <div className="flex justify-between items-center border-b border-cyan-900/30 pb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'صافي الأصول الزكوية' : 'Net zakatable assets'}</span>
-            <span className="font-bold text-white">{result.total.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {isRTL ? 'ريال' : 'SAR'}</span>
+          <div className="flex justify-between items-center border-b border-line pb-2">
+            <span className="text-mute text-sm">{isRTL ? 'صافي الأصول الزكوية' : 'Net zakatable assets'}</span>
+            <span className="font-bold text-ink">{result.total.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {isRTL ? 'ريال' : 'SAR'}</span>
           </div>
-          <div className="flex justify-between items-center border-b border-cyan-900/30 pb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'النصاب' : 'Nisab'}</span>
-            <span className="text-gray-300">{result.nisab.toLocaleString('en', { maximumFractionDigits: 2 })} {isRTL ? 'ريال' : 'SAR'}</span>
+          <div className="flex justify-between items-center border-b border-line pb-2">
+            <span className="text-mute text-sm">{isRTL ? 'النصاب' : 'Nisab'}</span>
+            <span className="text-ink">{result.nisab.toLocaleString('en', { maximumFractionDigits: 2 })} {isRTL ? 'ريال' : 'SAR'}</span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-gray-400 text-sm">{isRTL ? 'هل تجب الزكاة؟' : 'Zakat required?'}</span>
-            <span className={result.eligible ? 'text-green-400 font-bold' : 'text-red-400 font-bold'}>
+            <span className="text-mute text-sm">{isRTL ? 'هل تجب الزكاة؟' : 'Zakat required?'}</span>
+            <span className={result.eligible ? 'text-good font-bold' : 'text-bad font-bold'}>
               {result.eligible ? (isRTL ? 'نعم ✓' : 'Yes ✓') : (isRTL ? 'لا ✗' : 'No ✗')}
             </span>
           </div>
           {result.eligible && (
-            <div className="mt-3 p-4 rounded-xl text-center" style={{ background: 'rgba(6,182,212,0.1)', border: '1px solid rgba(6,182,212,0.3)' }}>
-              <div className="text-gray-400 text-sm mb-1">{isRTL ? 'مقدار الزكاة المستحقة (2.5%)' : 'Zakat due (2.5%)'}</div>
-              <div className="text-3xl font-black text-cyan-400">{result.zakat.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {isRTL ? 'ريال' : 'SAR'}</div>
+            <div className="mt-3 p-4 rounded-xl text-center" style={{ background: 'rgba(14,107,69,0.1)', border: '1px solid rgba(14,107,69,0.3)' }}>
+              <div className="text-mute text-sm mb-1">{isRTL ? 'مقدار الزكاة المستحقة (2.5%)' : 'Zakat due (2.5%)'}</div>
+              <div className="text-3xl font-black text-brand">{result.zakat.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {isRTL ? 'ريال' : 'SAR'}</div>
             </div>
           )}
         </div>

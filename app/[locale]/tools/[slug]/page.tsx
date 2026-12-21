@@ -3,6 +3,10 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Metadata } from 'next'
 import { getToolBySlug, getRelatedTools, TOOLS } from '@/lib/tools'
+import { ViewTransition } from 'react'
+import ToolIcon from '@/components/ToolIcon'
+import RememberTool from '@/components/RememberTool'
+import { CATEGORY_INFO } from '@/lib/categories'
 import ToolCard from '@/components/ToolCard'
 import ShareButton from '@/components/ShareButton'
 
@@ -233,88 +237,38 @@ export default async function ToolPage({ params }: Props) {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
+    <div className="mx-auto max-w-6xl px-4 py-6 md:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <RememberTool slug={slug} />
 
-      {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-        <Link href={`/${locale}`} className="hover:text-cyan-400 transition-colors">
-          {isRTL ? 'الرئيسية' : 'Home'}
-        </Link>
-        <span>/</span>
-        <Link href={`/${locale}/categories`} className="hover:text-cyan-400 transition-colors">
-          {isRTL ? 'التصنيفات' : 'Categories'}
-        </Link>
-        <span>/</span>
-        <span className="text-gray-300">{name}</span>
-      </nav>
-
-      {/* Tool header */}
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2 flex-wrap">
-          <span className="text-4xl">{tool.icon}</span>
-          <h1 className="text-2xl font-black text-white flex-1">{name}</h1>
-          <ShareButton title={name} locale={locale} />
-          {tool.popular && (
-            <span
-              className="text-[11px] px-2 py-0.5 rounded-full font-bold"
-              style={{
-                background: 'rgba(6,182,212,0.15)',
-                color: '#06b6d4',
-                border: '1px solid rgba(6,182,212,0.3)',
-              }}
-            >
-              {isRTL ? 'مختارة' : 'Featured'}
-            </span>
-          )}
-          {tool.isNew && (
-            <span
-              className="text-[11px] px-2 py-0.5 rounded-full font-bold"
-              style={{
-                background: 'rgba(59,130,246,0.15)',
-                color: '#93c5fd',
-                border: '1px solid rgba(59,130,246,0.3)',
-              }}
-            >
-              {isRTL ? 'جديد' : 'New'}
-            </span>
-          )}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div>
+          <nav aria-label={isRTL ? 'المسار' : 'Breadcrumb'} className="mb-3 flex items-center gap-2 text-sm text-mute">
+            <Link href={`/${locale}`} className="flex min-h-11 items-center hover:text-brand">{isRTL ? 'الرئيسية' : 'Home'}</Link>
+            <span aria-hidden>/</span>
+            <Link href={`/${locale}#${tool.category}`} className="flex min-h-11 items-center hover:text-brand">{CATEGORY_INFO[tool.category][isRTL ? 'ar' : 'en']}</Link>
+          </nav>
+          <header className="mb-6 flex flex-wrap items-start gap-4">
+            <ViewTransition name={`tool-${slug}`} share="morph" default="none">
+              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-brand text-white"><ToolIcon slug={slug} size={32} /></span>
+            </ViewTransition>
+            <div className="min-w-0 flex-1 basis-56">
+              <h1 className="text-3xl font-extrabold leading-snug md:text-4xl">{name}</h1>
+              <p className="mt-1 leading-relaxed text-mute">{description}</p>
+            </div>
+            <ShareButton title={name} locale={locale} />
+          </header>
+          <div className="panel">{ToolComponent && <ToolComponent locale={locale} />}</div>
         </div>
-        <p className="text-gray-400">{description}</p>
-      </div>
-
-      {/* Tool UI */}
-      <div className="glass rounded-2xl p-6 glow-cyan mb-10">
-        {ToolComponent ? (
-          <ToolComponent locale={locale} />
-        ) : (
-          <p className="text-gray-500 text-center py-8">
-            {isRTL ? 'الأداة قيد التطوير...' : 'Tool coming soon...'}
-          </p>
+        {related.length > 0 && (
+          <aside className="lg:pt-14">
+            <h2 className="mb-2 px-3 text-lg font-extrabold">{isRTL ? 'أدوات قريبة منها' : 'Related tools'}</h2>
+            {related.map((t) => <ToolCard key={t.slug} tool={t} locale={locale} />)}
+          </aside>
         )}
       </div>
-
-      {/* Related tools */}
-      {related.length > 0 && (
-        <section>
-          <div className="flex items-center gap-3 mb-5">
-            <div
-              className="w-1 h-5 rounded-full"
-              style={{ background: 'linear-gradient(to bottom, #06b6d4, #3b82f6)' }}
-            />
-            <h2 className="text-base font-black text-white">
-              {isRTL ? 'أدوات مشابهة' : 'Related Tools'}
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {related.map(t => (
-              <ToolCard key={t.slug} tool={t} locale={locale} />
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   )
 }

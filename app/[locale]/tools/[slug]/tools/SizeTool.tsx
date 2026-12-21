@@ -33,17 +33,17 @@ export default function SizeTool({ locale }: { locale: string }) {
     <div>
       <div className="flex gap-2 mb-5">
         {[
-          { val: 'shoe' as const, label: isRTL ? '👟 أحذية' : '👟 Shoes' },
-          { val: 'clothing' as const, label: isRTL ? '👕 ملابس' : '👕 Clothing' },
+          { val: 'shoe' as const, label: isRTL ? 'أحذية' : 'Shoes' },
+          { val: 'clothing' as const, label: isRTL ? 'ملابس' : 'Clothing' },
         ].map(t => (
           <button
             key={t.val}
             onClick={() => setTab(t.val)}
             className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
             style={{
-              background: tab === t.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-              border: tab === t.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-              color: tab === t.val ? 'white' : '#9ca3af',
+              background: tab === t.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+              border: tab === t.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+              color: tab === t.val ? 'white' : '#4F5D55',
             }}
           >
             {t.label}
@@ -55,19 +55,19 @@ export default function SizeTool({ locale }: { locale: string }) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(6,182,212,0.2)' }}>
+              <tr style={{ borderBottom: '1px solid rgba(14,107,69,0.2)' }}>
                 {['US', 'UK', 'EU', isRTL ? 'طول (سم)' : 'Length (cm)'].map(h => (
-                  <th key={h} className="py-2 px-3 text-cyan-400 font-bold text-center">{h}</th>
+                  <th key={h} className="py-2 px-3 text-brand font-bold text-center">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {SHOE_SIZES.map((s, i) => (
-                <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', background: i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent' }}>
-                  <td className="py-2 px-3 text-center text-white">{s.us}</td>
-                  <td className="py-2 px-3 text-center text-gray-300">{s.uk}</td>
-                  <td className="py-2 px-3 text-center text-gray-300">{s.eu}</td>
-                  <td className="py-2 px-3 text-center text-gray-300">{s.cm}</td>
+                <tr key={i} style={{ borderBottom: '1px solid rgba(24,35,28,0.04)', background: i % 2 === 0 ? 'rgba(24,35,28,0.02)' : 'transparent' }}>
+                  <td className="py-2 px-3 text-center text-ink">{s.us}</td>
+                  <td className="py-2 px-3 text-center text-ink">{s.uk}</td>
+                  <td className="py-2 px-3 text-center text-ink">{s.eu}</td>
+                  <td className="py-2 px-3 text-center text-ink">{s.cm}</td>
                 </tr>
               ))}
             </tbody>
@@ -77,20 +77,20 @@ export default function SizeTool({ locale }: { locale: string }) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(6,182,212,0.2)' }}>
+              <tr style={{ borderBottom: '1px solid rgba(14,107,69,0.2)' }}>
                 {[isRTL ? 'المقاس' : 'Size', 'US', 'UK', 'EU', isRTL ? 'الصدر (سم)' : 'Chest (cm)'].map(h => (
-                  <th key={h} className="py-2 px-3 text-cyan-400 font-bold text-center">{h}</th>
+                  <th key={h} className="py-2 px-3 text-brand font-bold text-center">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {CLOTHING_SIZES.map((s, i) => (
-                <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', background: i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent' }}>
-                  <td className="py-2 px-3 text-center text-cyan-400 font-bold">{s.label}</td>
-                  <td className="py-2 px-3 text-center text-white">{s.us}</td>
-                  <td className="py-2 px-3 text-center text-gray-300">{s.uk}</td>
-                  <td className="py-2 px-3 text-center text-gray-300">{s.eu}</td>
-                  <td className="py-2 px-3 text-center text-gray-300">{s.chest}</td>
+                <tr key={i} style={{ borderBottom: '1px solid rgba(24,35,28,0.04)', background: i % 2 === 0 ? 'rgba(24,35,28,0.02)' : 'transparent' }}>
+                  <td className="py-2 px-3 text-center text-brand font-bold">{s.label}</td>
+                  <td className="py-2 px-3 text-center text-ink">{s.us}</td>
+                  <td className="py-2 px-3 text-center text-ink">{s.uk}</td>
+                  <td className="py-2 px-3 text-center text-ink">{s.eu}</td>
+                  <td className="py-2 px-3 text-center text-ink">{s.chest}</td>
                 </tr>
               ))}
             </tbody>

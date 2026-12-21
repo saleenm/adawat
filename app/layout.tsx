@@ -1,6 +1,6 @@
 import { SITE_URL } from '@/lib/site'
 import type { Metadata } from 'next'
-import '@fontsource-variable/cairo'
+import '@fontsource-variable/alexandria'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -29,8 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body
         suppressHydrationWarning
-        className="bg-[#02040f] text-gray-100 antialiased min-h-screen"
-        style={{ fontFamily: "'Cairo Variable', sans-serif" }}
+        className="bg-paper text-ink antialiased min-h-screen"
+        style={{ fontFamily: "'Alexandria Variable', sans-serif" }}
       >
         {children}
       </body>

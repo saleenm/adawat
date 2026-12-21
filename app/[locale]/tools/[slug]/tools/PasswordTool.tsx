@@ -47,10 +47,10 @@ export default function PasswordTool({ locale }: { locale: string }) {
     if (useUpper && useLower) score++
     if (useNumbers) score++
     if (useSymbols) score++
-    if (score <= 1) return { label: isRTL ? 'ضعيف' : 'Weak', color: '#f87171', width: '25%' }
-    if (score <= 2) return { label: isRTL ? 'متوسط' : 'Fair', color: '#fbbf24', width: '50%' }
-    if (score <= 3) return { label: isRTL ? 'جيد' : 'Good', color: '#34d399', width: '75%' }
-    return { label: isRTL ? 'قوي جداً' : 'Very Strong', color: '#06b6d4', width: '100%' }
+    if (score <= 1) return { label: isRTL ? 'ضعيف' : 'Weak', color: '#B3261E', width: '25%' }
+    if (score <= 2) return { label: isRTL ? 'متوسط' : 'Fair', color: '#8A5A00', width: '50%' }
+    if (score <= 3) return { label: isRTL ? 'جيد' : 'Good', color: '#0E6B45', width: '75%' }
+    return { label: isRTL ? 'قوي جداً' : 'Very Strong', color: '#0E6B45', width: '100%' }
   }
 
   const strength = getStrength()
@@ -61,7 +61,7 @@ export default function PasswordTool({ locale }: { locale: string }) {
         <div>
           <label className="tool-label">{isRTL ? `طول كلمة المرور: ${length} حرف` : `Password length: ${length} characters`}</label>
           <input type="range" min={6} max={64} value={length} onChange={e => setLength(parseInt(e.target.value))} />
-          <div className="flex justify-between text-xs text-gray-600 mt-1">
+          <div className="flex justify-between text-xs text-mute mt-1">
             <span>6</span><span>64</span>
           </div>
         </div>
@@ -75,13 +75,13 @@ export default function PasswordTool({ locale }: { locale: string }) {
           ].map(({ state, setter, label }) => (
             <label key={label} className="flex items-center gap-3 cursor-pointer">
               <input type="checkbox" checked={state} onChange={e => setter(e.target.checked)} />
-              <span className="text-gray-300 text-sm">{label}</span>
+              <span className="text-ink text-sm">{label}</span>
             </label>
           ))}
         </div>
         <div>
           <label className="tool-label">{isRTL ? 'مستوى الأمان' : 'Strength'}</label>
-          <div className="h-2 rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
+          <div className="h-2 rounded-full" style={{ background: 'rgba(24,35,28,0.06)' }}>
             <div className="h-full rounded-full transition-all" style={{ width: strength.width, background: strength.color }} />
           </div>
           <span className="text-xs mt-1 inline-block font-bold" style={{ color: strength.color }}>{strength.label}</span>
@@ -91,16 +91,16 @@ export default function PasswordTool({ locale }: { locale: string }) {
       {password && (
         <div className="result-box">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-gray-400 text-sm">{isRTL ? 'كلمة المرور' : 'Password'}</span>
+            <span className="text-mute text-sm">{isRTL ? 'كلمة المرور' : 'Password'}</span>
             <button
               className="text-xs px-3 py-1 rounded-lg font-bold"
-              style={{ background: 'rgba(6,182,212,0.1)', color: '#06b6d4', border: '1px solid rgba(6,182,212,0.2)' }}
+              style={{ background: 'rgba(14,107,69,0.1)', color: '#0E6B45', border: '1px solid rgba(14,107,69,0.2)' }}
               onClick={copy}
             >
               {copied ? '✓' : (isRTL ? 'نسخ' : 'Copy')}
             </button>
           </div>
-          <p className="text-cyan-400 font-mono text-lg tracking-wider break-all text-center">{password}</p>
+          <p className="text-brand font-mono text-lg tracking-wider break-all text-center">{password}</p>
         </div>
       )}
     </div>

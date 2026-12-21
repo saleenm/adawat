@@ -34,9 +34,9 @@ export default function DiscountTool({ locale }: { locale: string }) {
                 onClick={() => setDiscount(String(d))}
                 className="text-xs px-3 py-1 rounded-full transition-all"
                 style={{
-                  background: discount === String(d) ? 'rgba(6,182,212,0.2)' : 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(6,182,212,0.2)',
-                  color: discount === String(d) ? '#06b6d4' : '#6b7280',
+                  background: discount === String(d) ? 'rgba(14,107,69,0.2)' : 'rgba(24,35,28,0.05)',
+                  border: '1px solid rgba(14,107,69,0.2)',
+                  color: discount === String(d) ? '#0E6B45' : '#4F5D55',
                 }}
               >
                 {d}%
@@ -49,16 +49,16 @@ export default function DiscountTool({ locale }: { locale: string }) {
       {result && (
         <div className="result-box space-y-3">
           <div className="flex justify-between">
-            <span className="text-gray-400 text-sm">{isRTL ? 'السعر الأصلي' : 'Original price'}</span>
-            <span className="text-gray-400 line-through">{parseFloat(original).toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
+            <span className="text-mute text-sm">{isRTL ? 'السعر الأصلي' : 'Original price'}</span>
+            <span className="text-mute line-through">{(parseFloat(original) || 0).toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-400 text-sm">{isRTL ? 'وفّرت' : 'You save'}</span>
-            <span className="text-green-400 font-bold">{result.saved.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
+            <span className="text-mute text-sm">{isRTL ? 'وفّرت' : 'You save'}</span>
+            <span className="text-good font-bold">{result.saved.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</span>
           </div>
-          <div className="pt-3 border-t border-cyan-900/30 text-center">
-            <div className="text-gray-400 text-sm mb-1">{isRTL ? 'السعر بعد الخصم' : 'Price after discount'}</div>
-            <div className="text-3xl font-black text-cyan-400">{result.final.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
+          <div className="pt-3 border-t border-line text-center">
+            <div className="text-mute text-sm mb-1">{isRTL ? 'السعر بعد الخصم' : 'Price after discount'}</div>
+            <div className="text-3xl font-black text-brand">{result.final.toFixed(2)} {isRTL ? 'ريال' : 'SAR'}</div>
           </div>
         </div>
       )}

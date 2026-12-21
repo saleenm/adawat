@@ -51,9 +51,9 @@ export default function NumberTool({ locale }: { locale: string }) {
               onClick={() => setFromBase(b.val)}
               className="py-2 rounded-xl text-sm font-bold transition-all"
               style={{
-                background: fromBase === b.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                border: fromBase === b.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                color: fromBase === b.val ? 'white' : '#9ca3af',
+                background: fromBase === b.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                border: fromBase === b.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                color: fromBase === b.val ? 'white' : '#4F5D55',
               }}
             >
               {b.label}
@@ -64,7 +64,7 @@ export default function NumberTool({ locale }: { locale: string }) {
       <div className="mb-5">
         <label className="tool-label">{isRTL ? 'أدخل الرقم' : 'Enter number'}</label>
         <input className="tool-input font-mono" type="text" value={input} onChange={e => setInput(e.target.value)} placeholder={fromBase === 'binary' ? '1010' : fromBase === 'hex' ? 'FF' : '255'} />
-        {error && <p className="text-red-400 text-sm mt-1">{error}</p>}
+        {error && <p className="text-bad text-sm mt-1">{error}</p>}
       </div>
       <button className="btn-primary w-full mb-5" onClick={convert}>{isRTL ? 'حوّل' : 'Convert'}</button>
       {result && (
@@ -75,9 +75,9 @@ export default function NumberTool({ locale }: { locale: string }) {
             { label: isRTL ? 'سداسي عشر (Hex)' : 'Hexadecimal', value: result.hex },
             { label: isRTL ? 'ثماني (Octal)' : 'Octal', value: result.octal },
           ].map(({ label, value }) => (
-            <div key={label} className="flex justify-between items-center border-b border-cyan-900/20 pb-2">
-              <span className="text-gray-400 text-sm">{label}</span>
-              <span className="font-mono text-cyan-400 font-bold text-lg">{value}</span>
+            <div key={label} className="flex justify-between items-center border-b border-line pb-2">
+              <span className="text-mute text-sm">{label}</span>
+              <span className="font-mono text-brand font-bold text-lg">{value}</span>
             </div>
           ))}
         </div>

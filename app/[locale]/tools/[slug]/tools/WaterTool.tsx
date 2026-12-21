@@ -45,9 +45,9 @@ export default function WaterTool({ locale }: { locale: string }) {
                 onClick={() => setClimate(c.val)}
                 className="flex-1 py-2 rounded-xl text-sm font-bold transition-all"
                 style={{
-                  background: climate === c.val ? 'linear-gradient(135deg, #06b6d4, #3b82f6)' : 'rgba(255,255,255,0.04)',
-                  border: climate === c.val ? 'none' : '1px solid rgba(6,182,212,0.2)',
-                  color: climate === c.val ? 'white' : '#9ca3af',
+                  background: climate === c.val ? '#0E6B45' : 'rgba(24,35,28,0.04)',
+                  border: climate === c.val ? 'none' : '1px solid rgba(14,107,69,0.2)',
+                  color: climate === c.val ? 'white' : '#4F5D55',
                 }}
               >
                 {c.label}
@@ -60,9 +60,9 @@ export default function WaterTool({ locale }: { locale: string }) {
       {result && (
         <div className="result-box text-center">
           <div className="text-6xl mb-2">💧</div>
-          <div className="text-gray-400 text-sm mb-2">{isRTL ? 'احتياجك اليومي من الماء' : 'Your daily water intake'}</div>
-          <div className="text-4xl font-black text-cyan-400 mb-1">{result.liters.toFixed(1)} {isRTL ? 'لتر' : 'L'}</div>
-          <div className="text-gray-400 text-sm">= {result.glasses} {isRTL ? 'كوب (250 مل)' : 'glasses (250ml)'}</div>
+          <div className="text-mute text-sm mb-2">{isRTL ? 'احتياجك اليومي من الماء' : 'Your daily water intake'}</div>
+          <div className="text-4xl font-black text-brand mb-1">{result.liters.toFixed(1)} {isRTL ? 'لتر' : 'L'}</div>
+          <div className="text-mute text-sm">= {result.glasses} {isRTL ? 'كوب (250 مل)' : 'glasses (250ml)'}</div>
         </div>
       )}
     </div>

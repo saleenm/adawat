@@ -32,17 +32,17 @@ export default function EcommerceFeesTool({ locale }: { locale: string }) {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'سعر المنتج أو المبيعات ($)' : 'Product Price or Sales ($)'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'سعر المنتج أو المبيعات ($)' : 'Product Price or Sales ($)'}</label>
         <input className="tool-input" type="number" value={price} onChange={e => setPrice(e.target.value)} placeholder="100" />
       </div>
 
       <div>
-        <label className="block text-sm text-gray-400 mb-2">{isAr ? 'اختر المنصات' : 'Select Platforms'}</label>
+        <label className="block text-sm text-mute mb-2">{isAr ? 'اختر المنصات' : 'Select Platforms'}</label>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(PLATFORMS) as Platform[]).map(p => (
             <button key={p} onClick={() => toggle(p)}
               className="px-4 py-2 rounded-xl text-sm font-bold transition-all"
-              style={{ background: selected.includes(p) ? 'linear-gradient(135deg,#06b6d4,#3b82f6)' : 'rgba(255,255,255,0.04)', color: selected.includes(p) ? '#fff' : '#6b7280', border: `1px solid ${selected.includes(p) ? 'transparent' : 'rgba(255,255,255,0.08)'}` }}>
+              style={{ background: selected.includes(p) ? '#0E6B45' : 'rgba(24,35,28,0.04)', color: selected.includes(p) ? '#fff' : '#4F5D55', border: `1px solid ${selected.includes(p) ? 'transparent' : 'rgba(24,35,28,0.08)'}` }}>
               {PLATFORMS[p].name}
             </button>
           ))}
@@ -51,28 +51,28 @@ export default function EcommerceFeesTool({ locale }: { locale: string }) {
 
       {amount > 0 && results.length > 0 && (
         <div className="space-y-3">
-          <p className="text-xs text-gray-500">{isAr ? 'النسب تقديرية وتختلف حسب دولتك وباقتك ونوع المنتج. عدّلها لتطابق حسابك.' : 'These rates are estimates and vary by country, plan and category. Edit them to match your account.'}</p>
+          <p className="text-xs text-mute">{isAr ? 'النسب تقديرية وتختلف حسب دولتك وباقتك ونوع المنتج. عدّلها لتطابق حسابك.' : 'These rates are estimates and vary by country, plan and category. Edit them to match your account.'}</p>
           {results.map(r => (
             <div key={r.name} className="result-box">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-bold text-white">{r.name}</span>
-                <span className="flex items-center gap-1 text-xs text-gray-500" dir="ltr">
+                <span className="font-bold text-ink">{r.name}</span>
+                <span className="flex items-center gap-1 text-xs text-mute" dir="ltr">
                   <input aria-label={isAr ? 'نسبة العمولة' : 'Fee percentage'} className="tool-input" style={{ width: 70, padding: '4px 8px' }} type="number" value={rates[r.id].pct} onChange={e => setRate(r.id, 'pct', e.target.value)} />% + $
                   <input aria-label={isAr ? 'الرسوم الثابتة' : 'Fixed fee'} className="tool-input" style={{ width: 70, padding: '4px 8px' }} type="number" value={rates[r.id].fixed} onChange={e => setRate(r.id, 'fixed', e.target.value)} />
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-3 text-center text-sm">
                 <div>
-                  <p className="text-gray-500 text-xs mb-1">{isAr ? 'السعر الأصلي' : 'Price'}</p>
-                  <p className="font-bold text-white">${parseFloat(price).toFixed(2)}</p>
+                  <p className="text-mute text-xs mb-1">{isAr ? 'السعر الأصلي' : 'Price'}</p>
+                  <p className="font-bold text-ink">${parseFloat(price).toFixed(2)}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 text-xs mb-1">{isAr ? 'العمولة' : 'Fee'}</p>
-                  <p className="font-bold text-red-400">-${r.fee.toFixed(2)}</p>
+                  <p className="text-mute text-xs mb-1">{isAr ? 'العمولة' : 'Fee'}</p>
+                  <p className="font-bold text-bad">-${r.fee.toFixed(2)}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 text-xs mb-1">{isAr ? 'يتبقى لك' : 'You keep'}</p>
-                  <p className="font-bold text-cyan-400">${r.net.toFixed(2)}</p>
+                  <p className="text-mute text-xs mb-1">{isAr ? 'يتبقى لك' : 'You keep'}</p>
+                  <p className="font-bold text-brand">${r.net.toFixed(2)}</p>
                 </div>
               </div>
             </div>
